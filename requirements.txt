@@ -1,0 +1,4 @@
+markdown-it-py>=3,<5
+beautifulsoup4>=4.12,<5
+matplotlib>=3.8,<4
+numpy>=1.24,<3

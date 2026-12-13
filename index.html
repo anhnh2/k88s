@@ -1,0 +1,1880 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light"><meta name="theme-color" content="#ffffff"><meta name="description" content="Sổ tay Công nghệ và lập trình Internet, 7 chương và sổ tay các chỉ số Machine Learning. Học và ôn lý thuyết trên điện thoại."><title>Sổ tay Công nghệ và lập trình Internet</title><link rel="stylesheet" href="style.css"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"></head>
+<body>
+<header class="topbar"><button id="menu-toggle" class="icon-button" type="button" aria-label="Mở mục lục" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="#home" aria-label="Về trang chủ"><span class="brand-short">CNLT Internet</span><span class="brand-long">CÔNG NGHỆ VÀ LẬP TRÌNH INTERNET</span></a><span id="current-page" class="current-page">Sổ tay học lý thuyết</span><button id="search-toggle" class="icon-button search-toggle" type="button" aria-label="Tìm trong sổ tay" aria-expanded="false" aria-controls="search-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.4"/><path d="m15.5 15.5 5 5"/></svg></button><button id="font-minus" class="text-tool" type="button" aria-label="Giảm cỡ chữ">A−</button><button id="font-plus" class="text-tool" type="button" aria-label="Tăng cỡ chữ">A+</button></header>
+<div id="shade" class="shade" hidden></div>
+<aside id="sidebar" class="sidebar" aria-label="Chọn chương" aria-hidden="true" inert><div class="sidebar-inner"><div class="side-top"><div class="side-title">Chọn nội dung</div><button id="menu-close" class="drawer-close" type="button" aria-label="Đóng mục lục">✕</button></div><p class="side-description">7 chương · Kiến thức và ứng dụng ML</p><nav class="primary-nav"><a class="nav-link" data-page-link="home" href="#home"><span class="nav-dot"></span>Trang chủ</a><a class="nav-link" data-page-link="c1" href="#c1"><span class="nav-dot"></span>Chương 1 · Kiến trúc Internet</a><a class="nav-link" data-page-link="c2" href="#c2"><span class="nav-dot"></span>Chương 2 · Giao tiếp mạng</a><a class="nav-link" data-page-link="c3" href="#c3"><span class="nav-dot"></span>Chương 3 · API &amp; phân tán</a><a class="nav-link" data-page-link="c4" href="#c4"><span class="nav-dot"></span>Chương 4 · ML cơ bản</a><a class="nav-link" data-page-link="c5" href="#c5"><span class="nav-dot"></span>Chương 5 · Cloud, IoT &amp; Twin</a><a class="nav-link" data-page-link="c6" href="#c6"><span class="nav-dot"></span>Chương 6 · NFV &amp; điều phối</a><a class="nav-link" data-page-link="c7" href="#c7"><span class="nav-dot"></span>Chương 7 · Vận hành an toàn</a><a class="nav-link" data-page-link="ml" href="#ml"><span class="nav-dot"></span>Sổ tay ML · Tra cứu chỉ số</a></nav><div class="side-bottom">Tài liệu bổ trợ cho giáo trình, slide và Colab. Các kết quả số có thể là mô phỏng.</div></div></aside>
+<main id="main" class="main"><div class="search-wrap" id="search-panel" hidden><label for="search-box" class="search-label">Tìm nhanh trong nội dung và tên chỉ số</label><input id="search-box" type="search" placeholder="Ví dụ: F1, Recall, quá tải, Digital Twin..." autocomplete="off"><div id="search-results" class="search-results" hidden></div></div><section class="page" id="page-home" data-page="home" tabindex="-1" aria-label="Sổ tay Công nghệ và lập trình Internet"><div class="reading"><article class="prose"><h1>Sổ tay Công nghệ và lập trình Internet</h1><details class="toc"><summary>Mục lục nội dung</summary><div class="toc-links"><a class="toc-link h2" href="#home/home-bay-chuong-hoc">Bảy chương học</a><a class="toc-link h2" href="#home/home-mot-y-tuong-xuyen-suot">Một ý tưởng xuyên suốt</a><a class="toc-link h2" href="#home/home-tra-nhanh-mot-chi-so-ml">Tra nhanh một chỉ số ML</a><a class="toc-link h2" href="#home/home-hoc-trong-ba-phut-mot-cau-chuyen-mot-cong-thuc-mot-gioi-han">Học trong ba phút: một câu chuyện, một công thức, một giới hạn</a><a class="toc-link h2" href="#home/home-bat-dau-tu-dau">Bắt đầu từ đâu?</a></div></details>
+<p><strong>Học lý thuyết và ứng dụng Machine Learning — 7 chương, một địa chỉ truy cập.</strong></p>
+<p>Sổ tay này dành cho những lúc cần mở điện thoại để nhớ nhanh một khái niệm, đọc lại một công thức hoặc xem cách một kết quả học máy được dùng trong hệ thống Internet. Đây <strong>không phải bản thay thế</strong> cho giáo trình, slide và các notebook Google Colab. Nội dung được biên tập từ học liệu thực hành, với cách giải thích gần gũi hơn và rất ít mã lập trình.</p>
+<blockquote>
+<p><strong>Cách học:</strong> Chọn một chương; bắt đầu từ tình huống thực tế, xem bảng hoặc hình minh họa, tự giải thích kết quả bằng lời, rồi đọc mục “Ghi nhớ”. Nếu quên một chỉ số, mở <strong>Sổ tay ML</strong> và tra cứu ngay.</p>
+</blockquote>
+<h2 id="home-bay-chuong-hoc">Bảy chương học</h2>
+<table>
+<thead>
+<tr>
+<th>Chương</th>
+<th>Chủ đề</th>
+<th>Câu hỏi sẽ trả lời</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>Kiến trúc ứng dụng Internet</td>
+<td>Vì sao dịch vụ có thể trả lời đúng nhưng chậm? Bất thường khác lỗi rõ ràng thế nào?</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>Lập trình giao tiếp mạng</td>
+<td>TCP/UDP, xử lý đồng thời và Decision Tree hỗ trợ hệ thống ra sao?</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>Dịch vụ phân tán và API</td>
+<td>Làm thế nào đưa dự báo ML vào API mà không mất tính nhất quán dữ liệu?</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>AI và Machine Learning</td>
+<td>Học, dự đoán, đánh giá mô hình; TP/TN/FP/FN; MAE, F1, ngưỡng và dữ liệu</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>Cloud, Edge, IoT, Digital Twin</td>
+<td>Số đo đi đâu, bản sao số giúp gì, vì sao Edge và Cloud phải đánh đổi?</td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td>NFV, SFC và điều phối</td>
+<td>Chọn đường, cấp phát tài nguyên; ML dự báo tải nhưng ai quyết định cấp phát?</td>
+</tr>
+<tr>
+<td><strong>7</strong></td>
+<td>Hiệu năng và an toàn vận hành</td>
+<td>Dịch vụ nhanh có đủ tốt chưa? Có nên triển khai phiên bản mới không?</td>
+</tr>
+</tbody>
+</table>
+<h2 id="home-mot-y-tuong-xuyen-suot">Một ý tưởng xuyên suốt</h2>
+<p><strong>Dữ liệu → mô hình / quy tắc → kết quả → chỉ số đánh giá → quyết định của hệ thống.</strong></p>
+<p><strong>Mỗi lần tra cứu một chỉ số, hãy nhớ ba câu:</strong> (1) Dùng nó để trả lời câu hỏi gì? (2) Với con số đang có, giải thích bằng lời thế nào? (3) Trong trường hợp nào không nên chỉ nhìn chỉ số đó? Cùng một công thức sẽ xuất hiện ở nhiều chương để học viên gặp lại trong các nghề nghiệp và tình huống khác nhau.</p>
+<p>Ví dụ: Cảm biến gửi số đo nhiệt độ; mô hình dự báo nhiệt độ; chương trình tính sai lệch để phát cảnh báo; Precision và Recall cho biết cảnh báo đáng tin tới đâu; người vận hành hoặc chính sách an toàn mới quyết định hành động.</p>
+<h2 id="home-tra-nhanh-mot-chi-so-ml">Tra nhanh một chỉ số ML</h2>
+<p>Nhấn vào tên chỉ số để đọc ngay định nghĩa, công thức, ví dụ và trường hợp không nên dùng riêng. Các đường dẫn đều mở <strong>bên trong cùng website</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Muốn xem nhanh</th>
+<th>Mở phần giải thích</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bốn loại dự báo đúng/sai</td>
+<td><a href="#ml/ml-a-bon-o-nen-tang-confusion-matrix">Confusion Matrix, TP, TN, FP, FN</a></td>
+</tr>
+<tr>
+<td>Tỷ lệ đúng chung</td>
+<td><a href="#ml/ml-1-accuracy-ty-le-du-doan-dung-chung">Accuracy</a></td>
+</tr>
+<tr>
+<td>Trong các cảnh báo, bao nhiêu đúng?</td>
+<td><a href="#ml/ml-2-precision-do-chinh-xac-cua-cac-canh-bao">Precision</a></td>
+</tr>
+<tr>
+<td>Trong các sự cố thật, phát hiện được bao nhiêu?</td>
+<td><a href="#ml/ml-3-recall-sensitivity-tpr-ty-le-phat-hien-su-co-that">Recall</a></td>
+</tr>
+<tr>
+<td>Cân bằng Precision và Recall</td>
+<td><a href="#ml/ml-4-f1-score-can-bang-precision-va-recall">F1</a></td>
+</tr>
+<tr>
+<td>Tỷ lệ báo nhầm trong nhóm bình thường thật</td>
+<td><a href="#ml/ml-fpr-false-positive-rate">FPR</a></td>
+</tr>
+<tr>
+<td>Sai số dự báo con số</td>
+<td><a href="#ml/ml-mae-mean-absolute-error">MAE</a></td>
+</tr>
+<tr>
+<td>Khi nào không nên dùng riêng một metric?</td>
+<td><a href="#ml/ml-bang-tra-khi-nao-khong-dung-mot-minh">Bảng tra những bẫy thường gặp</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="home-hoc-trong-ba-phut-mot-cau-chuyen-mot-cong-thuc-mot-gioi-han">Học trong ba phút: một câu chuyện, một công thức, một giới hạn</h2>
+<p>Ví dụ, hãy tưởng tượng <strong>camera ký túc xá báo mất bánh</strong>. Khi bánh đã bị lấy và camera báo: <strong>TP</strong>; bánh còn mà báo: <strong>FP</strong>; bánh mất nhưng không báo: <strong>FN</strong>; bánh vẫn còn và không báo: <strong>TN</strong>. Từ cùng câu chuyện, ta có thể học:</p>
+<ul>
+<li><strong>Precision:</strong> trong những lần chuông reo, bao nhiêu lần bánh thật sự mất?</li>
+<li><strong>Recall:</strong> trong những lần bánh thật sự mất, chuông đã kêu bao nhiêu lần?</li>
+<li><strong>F1:</strong> tóm tắt Precision và Recall, nhưng không cho biết mọi hậu quả của báo nhầm/bỏ sót.</li>
+</ul>
+<p><img alt="Minh họa bốn ô từ tình huống bánh bị mất" src="assets/figures/bon-o-banh-bien-mat.svg"/></p>
+<p>Chọn <strong><a href="#ml/ml-a-bon-o-nen-tang-confusion-matrix">Sổ tay ML</a></strong> để đọc tình huống có số liệu, công thức và những điểm dễ nhầm.</p>
+<h2 id="home-bat-dau-tu-dau">Bắt đầu từ đâu?</h2>
+<ul>
+<li>Đọc <strong>Chương 4</strong> nếu muốn hiểu ML cơ bản một cách có hệ thống.</li>
+<li>Mở <strong>Sổ tay ML</strong> nếu đang nhầm Precision với Recall, FPR với Precision, hoặc MAE với F1.</li>
+<li>Đọc <strong>Chương 5–7</strong> nếu muốn hiểu cách những chỉ số đó được áp dụng trong một hệ thống Internet.</li>
+<li>Chương 1–3 giúp kết nối dữ liệu, mạng, API và ứng dụng trước khi bước vào ML.</li>
+</ul>
+<blockquote>
+<p><strong>Lưu ý về số liệu:</strong> Nhiều bảng biểu và đồ thị trong sổ tay xuất phát từ dữ liệu <strong>mô phỏng phục vụ giảng dạy</strong>. Không suy ra hiệu năng của sản phẩm, bệnh viện, ngân hàng hay hạ tầng thực tế từ những ví dụ này.</p>
+</blockquote>
+</article><div class="endnav" data-endnav="home"></div></div></section>
+<section class="page" id="page-c1" data-page="c1" tabindex="-1" aria-label="Chương 1. Kiến trúc và công nghệ ứng dụng Internet"><div class="reading"><article class="prose"><h1>Chương 1. Kiến trúc và công nghệ ứng dụng Internet</h1><details class="toc"><summary>Mục lục nội dung</summary><div class="toc-links"><a class="toc-link h2" href="#c1/c1-1-mot-dich-vu-internet-thuc-hien-nhung-gi">1. Một dịch vụ Internet thực hiện những gì?</a><a class="toc-link h2" href="#c1/c1-2-do-tre-trung-binh-chua-phai-toan-bo-su-that">2. Độ trễ: trung bình chưa phải toàn bộ sự thật</a><a class="toc-link h2" href="#c1/c1-3-du-lieu-cho-hoc-may-bat-dau-tu-nhat-ky-hoat-dong">3. Dữ liệu cho học máy bắt đầu từ nhật ký hoạt động</a><a class="toc-link h2" href="#c1/c1-4-vi-du-ml-luat-nguong-va-isolation-forest">4. Ví dụ ML: luật ngưỡng và Isolation Forest</a><a class="toc-link h2" href="#c1/c1-5-mot-phut-doc-ket-qua-tot-hon-o-cho-nao">5. Một phút đọc kết quả: tốt hơn ở chỗ nào?</a><a class="toc-link h2" href="#c1/c1-chuyen-de-nho-khac-thuong-chua-phai-co-toi">Chuyện dễ nhớ: “khác thường” chưa phải “có tội”</a><a class="toc-link h2" href="#c1/c1-ghi-nho-chuong-1">Ghi nhớ Chương 1</a></div></details>
+<h2 id="c1-1-mot-dich-vu-internet-thuc-hien-nhung-gi">1. Một dịch vụ Internet thực hiện những gì?</h2>
+<p>Khi mở ứng dụng tra cứu, máy khách (<strong>Client</strong>) gửi yêu cầu (<strong>Request</strong>). Máy chủ (<strong>Server</strong>) nhận yêu cầu, thực hiện xử lý hoặc truy vấn dữ liệu, rồi trả <strong>Response</strong>. Giao thức <strong>HTTP</strong> quy định cách trao đổi yêu cầu/phản hồi; <strong>JSON</strong> là một dạng thể hiện dữ liệu phổ biến.</p>
+<p>Một yêu cầu thành công về mặt kỹ thuật chưa chắc làm người dùng hài lòng. Màn hình báo “thành công” sau 12 giây vẫn có thể là một trải nghiệm tồi. Vì vậy cần nhìn <strong>kết quả đúng</strong>, <strong>thời gian đáp ứng</strong>, <strong>tình trạng lỗi</strong> và <strong>khả năng duy trì dịch vụ</strong> cùng lúc.</p>
+<table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Vai trò</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client</td>
+<td>Gửi yêu cầu, hiển thị kết quả</td>
+<td>Trình duyệt hoặc ứng dụng điện thoại</td>
+</tr>
+<tr>
+<td>Server</td>
+<td>Xử lý yêu cầu</td>
+<td>API dự báo độ trễ</td>
+</tr>
+<tr>
+<td>HTTP status</td>
+<td>Báo tình trạng xử lý</td>
+<td><code>200</code>, <code>400</code>, <code>404</code>, <code>500</code></td>
+</tr>
+<tr>
+<td>JSON</td>
+<td>Chứa dữ liệu trao đổi</td>
+<td><code>{"latency_ms": 75}</code></td>
+</tr>
+<tr>
+<td>Log/metric</td>
+<td>Giúp theo dõi vận hành</td>
+<td>120 yêu cầu/giây, P95 180 ms</td>
+</tr>
+</tbody>
+</table>
+<h2 id="c1-2-do-tre-trung-binh-chua-phai-toan-bo-su-that">2. Độ trễ: trung bình chưa phải toàn bộ sự thật</h2>
+<p>Nếu 19 lượt truy cập mất 50 ms và lượt thứ 20 mất 800 ms, độ trễ trung bình là:</p>
+<p><span class="math-display" role="math" aria-label="\overline T=\frac{19\times50+800}{20}=87.5\ \mathrm{ms}"><img loading="lazy" decoding="async" src="assets/math/10d225d4eabb73.svg" alt="\overline T=\frac{19\times50+800}{20}=87.5\ \mathrm{ms}"></span></p>
+<p>Theo quy ước <strong>nearest rank</strong> (xếp tăng dần và chọn hạng làm tròn lên), <span class="math-inline" role="math" aria-label="P95=50"><img loading="lazy" decoding="async" src="assets/math/021bb42e478f9f.svg" alt="P95=50"></span> ms, trong khi <span class="math-inline" role="math" aria-label="P99=800"><img loading="lazy" decoding="async" src="assets/math/1b716f3659c647.svg" alt="P99=800"></span> ms. Điều này không có nghĩa lượt truy cập 800 ms không quan trọng. P95 và P99 nhấn mạnh những phần khác nhau của phân phối.</p>
+<blockquote>
+<p><strong>Nhớ nhanh:</strong> Mean trả lời “trung bình bao lâu”; P95 hỏi “ít nhất 95% lượt có thời gian không vượt quá mức nào?”. Cần ghi rõ quy ước tính phân vị và không được tùy tiện loại yêu cầu timeout khỏi đánh giá chất lượng.</p>
+</blockquote>
+<h2 id="c1-3-du-lieu-cho-hoc-may-bat-dau-tu-nhat-ky-hoat-dong">3. Dữ liệu cho học máy bắt đầu từ nhật ký hoạt động</h2>
+<p>Giả sử mỗi phút hệ thống ghi lại <code>requests_per_second</code>, <code>cpu_percent</code>, <code>queue_length</code> và <code>latency_ms</code>.</p>
+<ul>
+<li><strong>Feature (đặc trưng):</strong> thông tin dùng để dự báo, ví dụ CPU và hàng đợi.</li>
+<li><strong>Label/Target (nhãn/mục tiêu):</strong> điều cần dự báo, ví dụ “sắp quá tải” (0/1) hoặc độ trễ (ms).</li>
+<li><strong>Model:</strong> quy tắc đã học từ dữ liệu để áp dụng cho trường hợp mới.</li>
+<li><strong>Prediction:</strong> dự đoán của mô hình; chưa phải sự thật được kiểm chứng.</li>
+</ul>
+<p>Phát hiện bất thường (anomaly detection) hữu ích khi khó thu thập đầy đủ nhãn các sự cố. Một <strong>luật ngưỡng</strong> có thể cảnh báo khi CPU vượt 90%; <strong>Isolation Forest</strong> tìm các điểm có mẫu hình khác biệt so với dữ liệu thường gặp. Khác biệt không đồng nghĩa chắc chắn bị tấn công hoặc xảy ra lỗi.</p>
+<h2 id="c1-4-vi-du-ml-luat-nguong-va-isolation-forest">4. Ví dụ ML: luật ngưỡng và Isolation Forest</h2>
+<p>Trong ví dụ mô phỏng của notebook Chương 1, trên <strong>200 mẫu kiểm thử</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Phương pháp</th>
+<th style="text-align:right">TN</th>
+<th style="text-align:right">FP</th>
+<th style="text-align:right">FN</th>
+<th style="text-align:right">TP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Luật ngưỡng</td>
+<td style="text-align:right">154</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">25</td>
+</tr>
+<tr>
+<td>Isolation Forest</td>
+<td style="text-align:right">154</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">27</td>
+</tr>
+</tbody>
+</table>
+<p>Cả hai có 6 cảnh báo nhầm. Isolation Forest phát hiện thêm 2 trường hợp bất thường nhưng bỏ sót ít hơn. Đừng dừng lại ở câu “mô hình tốt hơn”: cần tính Recall, Precision, F1 và xem chi phí thực tế của cảnh báo nhầm/bỏ sót.</p>
+<p>Với Isolation Forest:</p>
+<p><span class="math-display" role="math" aria-label="\mathrm{Precision}=\frac{27}{27+6}\approx81.8\%"><img loading="lazy" decoding="async" src="assets/math/03d2bebac5a4ab.svg" alt="\mathrm{Precision}=\frac{27}{27+6}\approx81.8\%"></span></p>
+<p><span class="math-display" role="math" aria-label="\mathrm{Recall}=\frac{27}{27+13}=67.5\%"><img loading="lazy" decoding="async" src="assets/math/cbf7f7f6321ef4.svg" alt="\mathrm{Recall}=\frac{27}{27+13}=67.5\%"></span></p>
+<p><strong>Ví dụ đời sống:</strong> Một ứng dụng phát hiện máy điều hòa “có biểu hiện lạ”. Cảnh báo nhầm làm kỹ thuật viên mất công kiểm tra (<strong>FP</strong>), bỏ sót sự cố làm phòng nóng lên (<strong>FN</strong>). Tỷ lệ nào quan trọng hơn phụ thuộc hậu quả của từng loại lỗi.</p>
+<h2 id="c1-5-mot-phut-doc-ket-qua-tot-hon-o-cho-nao">5. Một phút đọc kết quả: tốt hơn ở chỗ nào?</h2>
+<p>Cùng <strong>200 mẫu Test</strong>, cả hai phương pháp có 40 bất thường thật và 160 trường hợp bình thường. Ta tính tiếp từ bốn ô của bảng trên:</p>
+<table>
+<thead>
+<tr>
+<th>Cách đánh giá</th>
+<th style="text-align:right">Luật ngưỡng</th>
+<th style="text-align:right">Isolation Forest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Precision — cảnh báo đưa ra có đúng không?</td>
+<td style="text-align:right"><span class="math-inline" role="math" aria-label="25/31\approx80.6\%"><img loading="lazy" decoding="async" src="assets/math/e7b3e0e40bd871.svg" alt="25/31\approx80.6\%"></span></td>
+<td style="text-align:right"><span class="math-inline" role="math" aria-label="27/33\approx81.8\%"><img loading="lazy" decoding="async" src="assets/math/965c4cb5a6f100.svg" alt="27/33\approx81.8\%"></span></td>
+</tr>
+<tr>
+<td>Recall — bất thường thật có phát hiện được không?</td>
+<td style="text-align:right"><span class="math-inline" role="math" aria-label="25/40=62.5\%"><img loading="lazy" decoding="async" src="assets/math/9d399ee015897d.svg" alt="25/40=62.5\%"></span></td>
+<td style="text-align:right"><span class="math-inline" role="math" aria-label="27/40=67.5\%"><img loading="lazy" decoding="async" src="assets/math/1739bb9d505bd2.svg" alt="27/40=67.5\%"></span></td>
+</tr>
+<tr>
+<td>F1 — kết hợp Precision và Recall</td>
+<td style="text-align:right"><span class="math-inline" role="math" aria-label="50/71\approx70.4\%"><img loading="lazy" decoding="async" src="assets/math/b2d23ac179d58d.svg" alt="50/71\approx70.4\%"></span></td>
+<td style="text-align:right"><span class="math-inline" role="math" aria-label="54/73\approx74.0\%"><img loading="lazy" decoding="async" src="assets/math/d89e9c0e60f845.svg" alt="54/73\approx74.0\%"></span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Vì sao dùng?</strong> Một hệ thống cảnh báo phải quan tâm cả báo nhầm (FP) lẫn bỏ sót (FN). <strong>Kết quả nói gì?</strong> Isolation Forest tốt hơn một ít trên bộ mô phỏng này, không phải tốt hơn mọi nơi. <strong>Khi không nên dùng?</strong> Nếu chưa có nhãn bất thường thật, không thể tính Precision/Recall/F1 một cách đáng tin chỉ từ điểm bất thường mà mô hình tự sinh.</p>
+<p><strong>Tình huống vui:</strong> Một nhân viên thường vào hệ thống lúc 9 giờ nhưng hôm nay vào lúc 5 giờ sáng. Việc đăng nhập “khác thói quen” có thể đáng kiểm tra, <strong>không</strong> đủ để kết luận tài khoản bị chiếm đoạt. Phân biệt <em>bất thường</em> và <em>nguy hiểm</em> là bài học quan trọng của phát hiện bất thường.</p>
+<h2 id="c1-chuyen-de-nho-khac-thuong-chua-phai-co-toi">Chuyện dễ nhớ: “khác thường” chưa phải “có tội”</h2>
+<p>Một cổng Internet ghi nhận tài khoản đăng nhập lúc 02:00, rất khác giờ làm việc thông thường. Isolation Forest có thể đánh dấu là <strong>bất thường</strong>, nhưng người dùng biết đâu đang hoàn thành bài tập sau ca trực. Điểm bất thường chưa phải bằng chứng tấn công, và <strong>không phải xác suất có tội</strong>.</p>
+<p>Nếu đã có nhãn xác minh, ta mới đo được TP, FP, FN, TN: cảnh báo nhầm làm phiền người dùng; bỏ sót khiến người vận hành không biết trường hợp cần xem. Hãy nhớ <em>“lạ” là tín hiệu kiểm tra, không phải kết luận.</em></p>
+<h2 id="c1-ghi-nho-chuong-1">Ghi nhớ Chương 1</h2>
+<p><strong>Client–Server</strong> tạo nên đường đi của một yêu cầu; <strong>Mean/P95/P99</strong> diễn tả chất lượng thời gian; <strong>Feature/Label</strong> là ngôn ngữ đầu tiên của ML. Muốn đánh giá một hệ thống cảnh báo, hãy xác định rõ lớp dương trước rồi đọc <strong>TP, TN, FP, FN</strong>. Các kết quả nêu trên là mô phỏng trong notebook, không phải phép đo dịch vụ triển khai thật.</p>
+</article><div class="endnav" data-endnav="c1"></div></div></section>
+<section class="page" id="page-c2" data-page="c2" tabindex="-1" aria-label="Chương 2. Lập trình giao tiếp mạng với Python"><div class="reading"><article class="prose"><h1>Chương 2. Lập trình giao tiếp mạng với Python</h1><details class="toc"><summary>Mục lục nội dung</summary><div class="toc-links"><a class="toc-link h2" href="#c2/c2-1-tcp-va-udp-khac-nhau-o-dau">1. TCP và UDP khác nhau ở đâu?</a><a class="toc-link h2" href="#c2/c2-2-concurrency-khong-dong-nghia-parallelism">2. Concurrency không đồng nghĩa Parallelism</a><a class="toc-link h2" href="#c2/c2-3-tu-chi-so-cpu-den-du-bao-qua-tai-bang-decision-tree">3. Từ chỉ số CPU đến dự báo quá tải bằng Decision Tree</a><a class="toc-link h2" href="#c2/c2-4-on-cach-doc-confusion-matrix">4. Ôn cách đọc Confusion Matrix</a><a class="toc-link h2" href="#c2/c2-5-cung-accuracy-90-nhung-hai-he-thong-khac-han-nhau">5. Cùng Accuracy 90%, nhưng hai hệ thống khác hẳn nhau</a><a class="toc-link h2" href="#c2/c2-mot-chuyen-vui-de-nho-false-negative-trong-du-bao-qua-tai">Một chuyện vui để nhớ False Negative trong dự báo quá tải</a><a class="toc-link h2" href="#c2/c2-ghi-nho-chuong-2">Ghi nhớ Chương 2</a></div></details>
+<h2 id="c2-1-tcp-va-udp-khac-nhau-o-dau">1. TCP và UDP khác nhau ở đâu?</h2>
+<p><strong>TCP</strong> cung cấp luồng byte tin cậy, có thứ tự; ứng dụng phải tự định nghĩa ranh giới giữa các thông điệp. Cách đơn giản là thêm <strong>tiền tố độ dài</strong>, để bên nhận biết cần đọc bao nhiêu byte.</p>
+<p><strong>UDP</strong> truyền datagram, không bảo đảm gói đến, không trùng hay đúng thứ tự. Hệ thống cảm biến có thể gắn <code>sequence_number</code> để phát hiện bản ghi đến thiếu hoặc trùng. Việc có phát hiện được mọi mất gói hay không còn phụ thuộc phạm vi và trạng thái theo dõi.</p>
+<table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Cách tiếp cận</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gửi bản tin cần giữ đúng thứ tự</td>
+<td>TCP + framing ở tầng ứng dụng</td>
+</tr>
+<tr>
+<td>Thu nhận telemetry nhỏ, nhanh</td>
+<td>UDP khi phù hợp, kèm số thứ tự và kiểm tra</td>
+</tr>
+<tr>
+<td>Gửi lại vì chưa nhận ACK</td>
+<td>Cần nhận diện sự kiện trùng</td>
+</tr>
+<tr>
+<td>Nhiều yêu cầu đồng thời</td>
+<td>Điều phối bất đồng bộ hoặc nhiều worker</td>
+</tr>
+</tbody>
+</table>
+<h2 id="c2-2-concurrency-khong-dong-nghia-parallelism">2. Concurrency không đồng nghĩa Parallelism</h2>
+<p><strong>Concurrency</strong> là tổ chức nhiều công việc cùng tiến triển; <strong>Parallelism</strong> là thực thi nhiều công việc thực sự cùng lúc trên các tài nguyên xử lý. Với các yêu cầu chủ yếu chờ I/O, <code>asyncio</code> có thể giúp một chương trình phục vụ nhiều kết nối hiệu quả hơn mà không nhất thiết làm mọi tác vụ tính toán nhanh hơn.</p>
+<p><strong>Throughput</strong> đo số công việc hoàn thành mỗi giây; <strong>latency</strong> đo thời gian một công việc hoàn thành. Chúng liên quan nhưng không phải phép nghịch đảo đơn giản của nhau trong mọi hệ thống có hàng đợi và xử lý đồng thời.</p>
+<h2 id="c2-3-tu-chi-so-cpu-den-du-bao-qua-tai-bang-decision-tree">3. Từ chỉ số CPU đến dự báo quá tải bằng Decision Tree</h2>
+<p>Hệ thống mạng có thể dự báo nguy cơ quá tải từ các đặc trưng như CPU, số kết nối và độ dài hàng đợi. <strong>Decision Tree (cây quyết định)</strong> chia dữ liệu bằng các câu hỏi điều kiện; kết quả cuối của một nhánh là dự đoán.</p>
+<p>Ví dụ mô phỏng: “CPU trên 80% và hàng đợi trên 30?” có thể là một nhánh của cây. Tuy nhiên, cây huấn luyện bằng dữ liệu có thể phát hiện những kết hợp khác; không được xem ví dụ đó là quy luật luôn đúng.</p>
+<p>Một <strong>baseline</strong> cần được đưa vào so sánh: chẳng hạn luật “CPU trên 85% thì cảnh báo”. Cả baseline và Decision Tree phải được đánh giá trên <strong>cùng tập Test</strong>.</p>
+<h2 id="c2-4-on-cach-doc-confusion-matrix">4. Ôn cách đọc Confusion Matrix</h2>
+<p>Giả sử trên 100 thời điểm kiểm thử: 24 lần quá tải được phát hiện (<strong>TP</strong>), 6 lần quá tải bị bỏ sót (<strong>FN</strong>), 10 lần bình thường bị cảnh báo nhầm (<strong>FP</strong>) và 60 lần bình thường được nhận đúng (<strong>TN</strong>).</p>
+<table>
+<thead>
+<tr>
+<th>Nhãn thực tế</th>
+<th style="text-align:right">Dự báo bình thường</th>
+<th style="text-align:right">Dự báo quá tải</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bình thường</td>
+<td style="text-align:right">TN = 60</td>
+<td style="text-align:right">FP = 10</td>
+</tr>
+<tr>
+<td>Quá tải</td>
+<td style="text-align:right">FN = 6</td>
+<td style="text-align:right">TP = 24</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math-display" role="math" aria-label="\mathrm{Accuracy}=\frac{24+60}{100}=84\%"><img loading="lazy" decoding="async" src="assets/math/bbb7ed5e697126.svg" alt="\mathrm{Accuracy}=\frac{24+60}{100}=84\%"></span></p>
+<p><span class="math-display" role="math" aria-label="\mathrm{Precision}=\frac{24}{24+10}\approx70.6\%"><img loading="lazy" decoding="async" src="assets/math/985ad3cd1b7428.svg" alt="\mathrm{Precision}=\frac{24}{24+10}\approx70.6\%"></span></p>
+<p><span class="math-display" role="math" aria-label="\mathrm{Recall}=\frac{24}{24+6}=80\%"><img loading="lazy" decoding="async" src="assets/math/41375b96f47d11.svg" alt="\mathrm{Recall}=\frac{24}{24+6}=80\%"></span></p>
+<p><span class="math-display" role="math" aria-label="\mathrm{F1}=\frac{2\times24}{2\times24+10+6}=75\%"><img loading="lazy" decoding="async" src="assets/math/b14983f8c98145.svg" alt="\mathrm{F1}=\frac{2\times24}{2\times24+10+6}=75\%"></span></p>
+<p><strong>Mẹo nhớ:</strong> Precision = “báo động rồi thì có đúng không?”; Recall = “có sự cố thật thì có tìm ra không?”. Trong hệ thống chống quá tải, giảm FN đôi khi quan trọng hơn việc tăng Accuracy chung, nhưng có thể phải chấp nhận nhiều FP hơn.</p>
+<h2 id="c2-5-cung-accuracy-90-nhung-hai-he-thong-khac-han-nhau">5. Cùng Accuracy 90%, nhưng hai hệ thống khác hẳn nhau</h2>
+<p>Giả sử có 100 khoảng thời gian, gồm <strong>20 khoảng quá tải thật</strong> và <strong>80 khoảng bình thường</strong>. Hai cách cảnh báo cho cùng Accuracy, nhưng khác cách mắc lỗi:</p>
+<table>
+<thead>
+<tr>
+<th>Kết quả</th>
+<th style="text-align:right">Cách A</th>
+<th style="text-align:right">Cách B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TP</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td>FN</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td>FP</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>TN</td>
+<td style="text-align:right">72</td>
+<td style="text-align:right">80</td>
+</tr>
+<tr>
+<td>Accuracy</td>
+<td style="text-align:right"><strong>90%</strong></td>
+<td style="text-align:right"><strong>90%</strong></td>
+</tr>
+<tr>
+<td>Precision</td>
+<td style="text-align:right"><span class="math-inline" role="math" aria-label="18/26\approx69.2\%"><img loading="lazy" decoding="async" src="assets/math/295a6caf29d819.svg" alt="18/26\approx69.2\%"></span></td>
+<td style="text-align:right"><span class="math-inline" role="math" aria-label="10/10=100\%"><img loading="lazy" decoding="async" src="assets/math/baca32912110f1.svg" alt="10/10=100\%"></span></td>
+</tr>
+<tr>
+<td>Recall</td>
+<td style="text-align:right"><span class="math-inline" role="math" aria-label="18/20=90\%"><img loading="lazy" decoding="async" src="assets/math/1ea3e7fa5bbc3e.svg" alt="18/20=90\%"></span></td>
+<td style="text-align:right"><span class="math-inline" role="math" aria-label="10/20=50\%"><img loading="lazy" decoding="async" src="assets/math/057719a290e1f7.svg" alt="10/20=50\%"></span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Vì sao dùng Confusion Matrix?</strong> Accuracy giống nhau đã che mất việc cách B bỏ sót <strong>một nửa</strong> số lần quá tải. <strong>Kết quả nói gì?</strong> Cách A phát hiện được nhiều nguy cơ hơn nhưng phải xử lý tám lần báo nhầm. <strong>Khi không nên chỉ dùng Accuracy?</strong> Khi lớp quá tải hiếm hoặc chi phí bỏ sót và báo nhầm chênh lệch nhiều.</p>
+<p><strong>Liên hệ mạng máy tính:</strong> Hệ thống tự động mở rộng Server có thể chấp nhận một số lần tăng tài nguyên không cần thiết (FP), nhưng nếu mở quá nhiều lại tốn chi phí. Vì vậy cần xem <em>khả năng phát hiện</em> và <em>chi phí tài nguyên</em> cùng nhau.</p>
+<blockquote>
+<p><strong>Lưu ý về dữ liệu:</strong> Feature dự báo “sắp quá tải” phải là thông tin đã có <strong>trước</strong> thời điểm quá tải. Lấy CPU sau khi sự cố xảy ra làm Feature có thể khiến kết quả Test đẹp giả tạo.</p>
+</blockquote>
+<h2 id="c2-mot-chuyen-vui-de-nho-false-negative-trong-du-bao-qua-tai">Một chuyện vui để nhớ False Negative trong dự báo quá tải</h2>
+<p>Một nhóm kỹ thuật có “thầy bói máy chủ” luôn đáp: <strong>“Server ổn, cứ mở livestream!”</strong>. Trong 100 khoảng thời gian có 20 khoảng quá tải thật, bạn ấy nói “ổn” cả 100. Accuracy là 80%, nhưng TP=0, FN=20, <strong>Recall quá tải bằng 0%</strong>. Vừa đến lúc đông người xem nhất, hệ thống mới lộ điểm yếu.</p>
+<p><strong>Điều cần ghi nhớ:</strong> 80% đúng chung không chứng minh khả năng cảnh báo quá tải. Hãy đọc Recall, FN và P95 khi hệ thống đông người, không đánh đồng chỉ số ML với chất lượng phục vụ thật.</p>
+<h2 id="c2-ghi-nho-chuong-2">Ghi nhớ Chương 2</h2>
+<p>TCP cần <strong>framing</strong>, UDP cần chú ý mất/trùng/thứ tự, concurrency giúp quản lý I/O. Decision Tree minh họa cách mạng tạo ra <strong>Feature → Prediction</strong>, còn Confusion Matrix giúp đánh giá dự báo chứ không chỉ xem độ chính xác tổng thể.</p>
+</article><div class="endnav" data-endnav="c2"></div></div></section>
+<section class="page" id="page-c3" data-page="c3" tabindex="-1" aria-label="Chương 3. Phát triển ứng dụng Internet và hệ thống phân tán"><div class="reading"><article class="prose"><h1>Chương 3. Phát triển ứng dụng Internet và hệ thống phân tán</h1><details class="toc"><summary>Mục lục nội dung</summary><div class="toc-links"><a class="toc-link h2" href="#c3/c3-1-mot-api-dang-tin-can-nhieu-hon-mot-duong-dan">1. Một API đáng tin cần nhiều hơn một đường dẫn</a><a class="toc-link h2" href="#c3/c3-2-worker-hang-doi-va-p95">2. Worker, hàng đợi và P95</a><a class="toc-link h2" href="#c3/c3-3-khi-mo-hinh-ml-tro-thanh-mot-dich-vu">3. Khi mô hình ML trở thành một dịch vụ</a><a class="toc-link h2" href="#c3/c3-4-vi-sao-can-danh-gia-ca-xac-suat">4. Vì sao cần đánh giá cả xác suất?</a><a class="toc-link h2" href="#c3/c3-5-data-drift-du-lieu-thay-doi-chua-chac-mo-hinh-hong">5. Data Drift: dữ liệu thay đổi chưa chắc mô hình hỏng</a><a class="toc-link h2" href="#c3/c3-6-hai-mo-hinh-co-f1-nhu-nhau-nhung-xac-suat-khac-nhau">6. Hai mô hình có F1 như nhau, nhưng xác suất khác nhau</a><a class="toc-link h2" href="#c3/c3-chuyen-doi-thuong-cung-tra-loi-dung-nhung-muc-tu-tin-khac-nhau">Chuyện đời thường: cùng trả lời “đúng”, nhưng mức tự tin khác nhau</a><a class="toc-link h2" href="#c3/c3-ghi-nho-chuong-3">Ghi nhớ Chương 3</a></div></details>
+<h2 id="c3-1-mot-api-dang-tin-can-nhieu-hon-mot-duong-dan">1. Một API đáng tin cần nhiều hơn một đường dẫn</h2>
+<p>API là hợp đồng giữa Client và Server: phương thức, đường dẫn, cấu trúc dữ liệu, mã phản hồi và quy tắc xử lý lỗi. <strong>REST API</strong> thường trao đổi JSON; <strong>WebSocket</strong> hỗ trợ trao đổi hai chiều qua một kết nối duy trì.</p>
+<p>Khi nhiều người cùng sửa một đối tượng, <strong>ETag/If-Match</strong> có thể giúp tránh ghi đè phiên bản mới bằng dữ liệu cũ. Khi một sự kiện bị gửi lại, xử lý <strong>idempotent</strong> bảo đảm tác động nghiệp vụ không bị cộng hai lần.</p>
+<p>Ví dụ một ngân hàng nhận lại cùng thông báo “đã thanh toán” vì mạng chập chờn. Hai bản tin không được biến thành hai lần trừ tiền. Đó là vấn đề <strong>nhất quán và thiết kế xử lý sự kiện</strong>, không phải chỉ vấn đề tốc độ mạng.</p>
+<h2 id="c3-2-worker-hang-doi-va-p95">2. Worker, hàng đợi và P95</h2>
+<p>Một Server có nhiều worker xử lý yêu cầu đồng thời. Nếu yêu cầu đến nhanh hơn năng lực phục vụ trong thời gian kéo dài, hàng đợi tăng và thời gian phản hồi dài ra.</p>
+<table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Hiện tượng</th>
+<th>Chỉ số cần xem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ít yêu cầu</td>
+<td>Hàng đợi ngắn</td>
+<td>Mean, P95</td>
+</tr>
+<tr>
+<td>Giờ cao điểm</td>
+<td>Hàng đợi dài</td>
+<td>P95, P99, timeout</td>
+</tr>
+<tr>
+<td>Thêm worker</td>
+<td>Có thể giảm thời gian chờ</td>
+<td>Throughput, P95, chi phí</td>
+</tr>
+</tbody>
+</table>
+<p>Thêm worker không luôn làm dịch vụ nhanh hơn: có thể gặp cổ chai ở database, mạng hoặc tài nguyên CPU. Cần đo trước và sau trên cùng điều kiện tải.</p>
+<h2 id="c3-3-khi-mo-hinh-ml-tro-thanh-mot-dich-vu">3. Khi mô hình ML trở thành một dịch vụ</h2>
+<p>Một chương trình học máy khi chạy độc lập trả một con số. Muốn dùng trong ứng dụng Internet, ta cần chuyển nó thành một API có đầu vào hợp lệ, quản lý phiên bản mô hình, kết quả dự báo và cơ chế ghi nhận lỗi.</p>
+<p><strong>Logistic Regression</strong> là mô hình phân loại thường trả xác suất ước lượng cho lớp dương. Hàm sigmoid có dạng:</p>
+<p><span class="math-display" role="math" aria-label="\sigma(z)=\frac{1}{1+e^{-z}}"><img loading="lazy" decoding="async" src="assets/math/438a3ee5aff132.svg" alt="\sigma(z)=\frac{1}{1+e^{-z}}"></span></p>
+<p>Nếu <span class="math-inline" role="math" aria-label="\sigma(z)=0.82"><img loading="lazy" decoding="async" src="assets/math/91dcb85ed63fbc.svg" alt="\sigma(z)=0.82"></span>, có thể diễn giải là điểm xác suất mô hình ước lượng cho lớp 1 bằng 0,82 (với điều kiện mô hình và cách diễn giải phù hợp); <strong>không</strong> có nghĩa sự cố chắc chắn xảy ra 82% trong mọi hoàn cảnh hoặc mô hình đã được hiệu chuẩn tốt.</p>
+<p>Để biến xác suất thành cảnh báo, ta chọn một <strong>ngưỡng</strong>: ví dụ <span class="math-inline" role="math" aria-label="p\geq0.5"><img loading="lazy" decoding="async" src="assets/math/0c4b201c6347f0.svg" alt="p\geq0.5"></span> thì dự báo lớp 1. Ngưỡng thấp thường làm Recall tăng nhưng có thể tăng FP. Chọn ngưỡng bằng Validation, không điều chỉnh theo kết quả cuối cùng trên Test.</p>
+<h2 id="c3-4-vi-sao-can-danh-gia-ca-xac-suat">4. Vì sao cần đánh giá cả xác suất?</h2>
+<p>Hai mô hình có thể dự báo nhãn 0/1 giống nhau nhưng đưa ra xác suất rất khác nhau. Nếu một sự cố thực sự xảy ra, dự báo 0,51 và 0,99 đều được phân lớp 1 ở ngưỡng 0,5, song chất lượng dự báo xác suất có thể khác.</p>
+<p><strong>Brier Score</strong> đánh giá sai số bình phương giữa xác suất dự báo và nhãn thật (0 hoặc 1):</p>
+<p><span class="math-display" role="math" aria-label="\mathrm{Brier}=\frac{1}{n}\sum_{i=1}^{n}(p_i-y_i)^2"><img loading="lazy" decoding="async" src="assets/math/0e082782606c45.svg" alt="\mathrm{Brier}=\frac{1}{n}\sum_{i=1}^{n}(p_i-y_i)^2"></span></p>
+<p>Càng nhỏ càng tốt với cùng điều kiện đánh giá. <strong>Log Loss</strong> phạt mạnh những xác suất rất tự tin nhưng sai, nên cần giữ xác suất trong miền hợp lệ khi tính toán số học.</p>
+<p><strong>Calibration (hiệu chuẩn):</strong> Trong những trường hợp mô hình báo khoảng 70% nguy cơ, tỷ lệ xảy ra thực tế có xấp xỉ 70% không? Điều này khác với việc mô hình có xếp hạng trường hợp nguy cơ cao trước nguy cơ thấp tốt hay không.</p>
+<h2 id="c3-5-data-drift-du-lieu-thay-doi-chua-chac-mo-hinh-hong">5. Data Drift: dữ liệu thay đổi chưa chắc mô hình hỏng</h2>
+<p>Sau khi đưa mô hình vào API, lưu lượng có thể thay đổi vì lịch làm việc, mùa vụ, thiết bị mới hoặc hoạt động người dùng.</p>
+<ul>
+<li><strong>Data drift:</strong> phân bố dữ liệu đầu vào đã thay đổi.</li>
+<li><strong>Concept drift:</strong> quan hệ giữa đầu vào và kết quả mục tiêu đã thay đổi.</li>
+<li><strong>Model performance drift:</strong> chất lượng dự báo đo bằng nhãn thực tế suy giảm; nguyên nhân cần được kiểm tra.</li>
+</ul>
+<p>Drift là <strong>tín hiệu cần kiểm tra</strong>, không phải bằng chứng hệ thống đang bị tấn công. Cần kiểm tra chất lượng dữ liệu, độ trễ nhãn, sai số và khả năng phục hồi.</p>
+<p><strong>Ví dụ vui:</strong> Một hệ thống phân loại “thích đi làm sớm” từ giờ check-in có thể thấy dữ liệu đổi hẳn sau khi công ty chuyển sang làm việc linh hoạt. Không nên kết luận mọi người bỗng trở nên lười hơn — có thể quy tắc làm việc đã thay đổi.</p>
+<h2 id="c3-6-hai-mo-hinh-co-f1-nhu-nhau-nhung-xac-suat-khac-nhau">6. Hai mô hình có F1 như nhau, nhưng xác suất khác nhau</h2>
+<p>Giả sử <strong>có sự cố = 1</strong> và ngưỡng dự báo là <span class="math-inline" role="math" aria-label="0.5"><img loading="lazy" decoding="async" src="assets/math/590a37c37b60fa.svg" alt="0.5"></span>. Bốn yêu cầu kiểm thử cho kết quả sau:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Nhãn thật</th>
+<th style="text-align:right">Xác suất mô hình A</th>
+<th style="text-align:right">Xác suất mô hình B</th>
+<th>Nhãn A và B ở ngưỡng 0,5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0,90</td>
+<td style="text-align:right">0,70</td>
+<td>1</td>
+</tr>
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0,80</td>
+<td style="text-align:right">0,51</td>
+<td>1</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0,60</td>
+<td style="text-align:right">0,80</td>
+<td>1</td>
+</tr>
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0,10</td>
+<td style="text-align:right">0,10</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Cả hai cùng có <strong>TP = 2, FP = 1, FN = 0, TN = 1</strong>, nên Precision <span class="math-inline" role="math" aria-label="=2/3"><img loading="lazy" decoding="async" src="assets/math/866f086209169e.svg" alt="=2/3"></span>, Recall <span class="math-inline" role="math" aria-label="=1"><img loading="lazy" decoding="async" src="assets/math/359018dec698d2.svg" alt="=1"></span>, F1 <span class="math-inline" role="math" aria-label="=0.8"><img loading="lazy" decoding="async" src="assets/math/a83e82b698d9b2.svg" alt="=0.8"></span>. Nhưng khi đánh giá xác suất:</p>
+<p><span class="math-display" role="math" aria-label="\mathrm{Brier}_A=\frac{0.1^2+0.8^2+0.4^2+0.1^2}{4}=0.205"><img loading="lazy" decoding="async" src="assets/math/77cd66361bdec0.svg" alt="\mathrm{Brier}_A=\frac{0.1^2+0.8^2+0.4^2+0.1^2}{4}=0.205"></span></p>
+<p><span class="math-display" role="math" aria-label="\mathrm{Brier}_B=\frac{0.3^2+0.51^2+0.2^2+0.1^2}{4}\approx0.1000"><img loading="lazy" decoding="async" src="assets/math/e8d762ffc412d4.svg" alt="\mathrm{Brier}_B=\frac{0.3^2+0.51^2+0.2^2+0.1^2}{4}\approx0.1000"></span></p>
+<p><strong>Vì sao dùng hai nhóm metric?</strong> F1 chỉ thấy nhãn 0/1 sau ngưỡng; Brier còn xét độ lớn xác suất. <strong>Kết quả nói gì?</strong> B có Brier thấp hơn trên bốn ví dụ này, dù F1 bằng A. <strong>Khi không nên dùng riêng Brier?</strong> Khi quyết định cảnh báo có hậu quả lớn và cần biết cụ thể FP/FN ở ngưỡng vận hành; Brier thấp không chứng minh Recall đạt yêu cầu.</p>
+<p><strong>Tình huống đời thường:</strong> Hai người cùng nói “tôi chắc sẽ đến buổi họp” nhưng một người nói chắc 51%, người kia nói chắc 99%. Nếu cuối cùng họ vắng mặt, mức tự tin sai khác nhau; một phép đếm “đoán có/không” không thấy hết khác biệt đó. Đây là ví dụ về <strong>dự báo xác suất</strong>, không phải cách xác định động cơ của con người.</p>
+<h2 id="c3-chuyen-doi-thuong-cung-tra-loi-dung-nhung-muc-tu-tin-khac-nhau">Chuyện đời thường: cùng trả lời “đúng”, nhưng mức tự tin khác nhau</h2>
+<p>Hai ứng dụng trả lời “có khả năng kẹt xe” sau ngưỡng 0,5. Cả hai gắn nhãn giống nhau trên một tập đo nên Confusion Matrix, Accuracy và F1 giống nhau. Nhưng một ứng dụng nói xác suất <strong>0,51</strong> cho mọi ca, ứng dụng kia nói <strong>0,95</strong> trong ca rõ ràng và <strong>0,55</strong> trong ca khó. Việc đánh giá xác suất (Brier, Log Loss, Calibration) cho biết thêm thông tin mà chỉ số sau ngưỡng không thể phản ánh.</p>
+<p><strong>Không suy từ 0,95 rằng 95% chắc chắn kẹt xe cho riêng một trường hợp:</strong> cần kiểm tra độ tin cậy xác suất trên nhiều mẫu, nhiều mức dự báo và điều kiện dữ liệu phù hợp.</p>
+<h2 id="c3-ghi-nho-chuong-3">Ghi nhớ Chương 3</h2>
+<p><strong>API đúng</strong> cần hợp đồng dữ liệu và kiểm soát quyền; <strong>sự kiện trùng</strong> cần idempotency; <strong>ML service</strong> cần vừa đánh giá nhãn bằng Precision/Recall/F1, vừa đánh giá xác suất bằng Brier/Log Loss khi phù hợp. Triển khai không kết thúc ở <code>.predict()</code>.</p>
+</article><div class="endnav" data-endnav="c3"></div></div></section>
+<section class="page" id="page-c4" data-page="c4" tabindex="-1" aria-label="Chương 4. Trí tuệ nhân tạo và Machine Learning trong ứng dụng Internet"><div class="reading"><article class="prose"><h1>Chương 4. Trí tuệ nhân tạo và Machine Learning trong ứng dụng Internet</h1><details class="toc"><summary>Mục lục nội dung</summary><div class="toc-links"><a class="toc-link h2" href="#c4/c4-1-machine-learning-hoc-cai-gi">1. Machine Learning học cái gì?</a><a class="toc-link h2" href="#c4/c4-2-ba-nhom-bai-toan-thuong-gap">2. Ba nhóm bài toán thường gặp</a><a class="toc-link h2" href="#c4/c4-3-doc-confusion-matrix-truoc-khi-thuoc-cong-thuc">3. Đọc Confusion Matrix trước khi thuộc công thức</a><a class="toc-link h3" href="#c4/c4-tinh-huong-de-nho-chuong-bao-banh-bien-mat">Tình huống dễ nhớ: chuông báo bánh biến mất</a><a class="toc-link h2" href="#c4/c4-4-accuracy-cao-chua-chac-tot">4. Accuracy cao chưa chắc tốt</a><a class="toc-link h2" href="#c4/c4-5-danh-gia-hoi-quy-bang-sai-so-co-don-vi">5. Đánh giá hồi quy bằng sai số có đơn vị</a><a class="toc-link h3" href="#c4/c4-vi-du-cung-f1-nhung-khong-cung-hau-qua">Ví dụ cùng F1 nhưng không cùng hậu quả</a><a class="toc-link h2" href="#c4/c4-6-nguong-du-bao-thay-doi-dieu-gi">6. Ngưỡng dự báo thay đổi điều gì?</a><a class="toc-link h2" href="#c4/c4-7-hinh-minh-hoa-tu-thuc-hanh">7. Hình minh họa từ thực hành</a><a class="toc-link h2" href="#c4/c4-8-k-means-va-phat-hien-bat-thuong">8. K-means và phát hiện bất thường</a><a class="toc-link h2" href="#c4/c4-9-cung-mot-cong-thuc-ba-nghe-nghiep-khac-nhau">9. Cùng một công thức, ba nghề nghiệp khác nhau</a><a class="toc-link h3" href="#c4/c4-cach-hoc-nhanh-mot-chi-so-trong-ba-cau">Cách học nhanh một chỉ số trong ba câu</a><a class="toc-link h2" href="#c4/c4-ghi-nho-chuong-4">Ghi nhớ Chương 4</a></div></details>
+<p>Đây là chương nền tảng. Các chương khác sử dụng lại kiến thức của chương này trong những tình huống mạng, IoT, dịch vụ và vận hành.</p>
+<h2 id="c4-1-machine-learning-hoc-cai-gi">1. Machine Learning học cái gì?</h2>
+<p><strong>Machine Learning (ML)</strong> là cách xây dựng mô hình từ dữ liệu để tìm quy luật phục vụ dự báo hoặc quyết định. Mô hình không “hiểu” dữ liệu theo cách con người hiểu; nó học từ các mẫu và giả định của bài toán.</p>
+<table>
+<thead>
+<tr>
+<th>Khái niệm</th>
+<th>Hiểu đơn giản</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sample</td>
+<td>Một bản ghi</td>
+<td>Một phút hoạt động Server</td>
+</tr>
+<tr>
+<td>Feature</td>
+<td>Thông tin đầu vào</td>
+<td>CPU, số yêu cầu, hàng đợi</td>
+</tr>
+<tr>
+<td>Target/Label</td>
+<td>Điều cần dự báo</td>
+<td>Độ trễ 65 ms / nguy cơ quá tải = 1</td>
+</tr>
+<tr>
+<td>Train</td>
+<td>Học quy luật</td>
+<td>Dữ liệu trước đây</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>Thử lựa chọn mô hình, ngưỡng</td>
+<td>Chọn ngưỡng F1 tốt nhất</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>Kiểm tra cuối cùng</td>
+<td>Dữ liệu chưa dùng để chọn mô hình</td>
+</tr>
+<tr>
+<td>Baseline</td>
+<td>Phương án đơn giản làm mốc</td>
+<td>Dự báo bằng trung bình/giá trị gần nhất</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lỗi thường gặp:</strong> Vô tình sử dụng dữ liệu Test để chọn ngưỡng hoặc chọn mô hình, rồi vẫn báo kết quả Test là khách quan. Đó là <strong>data leakage</strong> trong đánh giá.</p>
+<h2 id="c4-2-ba-nhom-bai-toan-thuong-gap">2. Ba nhóm bài toán thường gặp</h2>
+<p><strong>Regression (hồi quy):</strong> Dự báo con số liên tục, như thời gian đáp ứng 78 ms, nhiệt độ 25,2°C hoặc tải 73 Mbit/s. Đánh giá bằng MAE, RMSE, R²... tùy mục tiêu.</p>
+<p><strong>Classification (phân loại):</strong> Dự báo lớp, như “bình thường/sự cố”, “spam/không spam”. Đánh giá bằng Confusion Matrix, Precision, Recall, F1... Cần định nghĩa lớp dương.</p>
+<p><strong>Clustering (phân cụm):</strong> Tự tìm các nhóm dữ liệu tương tự nhau, như nhóm giờ thấp tải/cao tải. K-means không tự nói cụm nào “xấu”; con người phải xem đặc điểm và bối cảnh.</p>
+<h2 id="c4-3-doc-confusion-matrix-truoc-khi-thuoc-cong-thuc">3. Đọc Confusion Matrix trước khi thuộc công thức</h2>
+<p>Quy ước <strong>lớp 1 là có sự cố</strong>, lớp 0 là bình thường. Với 100 phiên hoạt động:</p>
+<table>
+<thead>
+<tr>
+<th>Thực tế \ Dự đoán</th>
+<th style="text-align:right">Bình thường (0)</th>
+<th style="text-align:right">Có sự cố (1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bình thường (0)</td>
+<td style="text-align:right"><strong>TN = 60</strong></td>
+<td style="text-align:right"><strong>FP = 10</strong></td>
+</tr>
+<tr>
+<td>Có sự cố (1)</td>
+<td style="text-align:right"><strong>FN = 6</strong></td>
+<td style="text-align:right"><strong>TP = 24</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>TP (True Positive):</strong> Báo đúng một sự cố. <strong>TN (True Negative):</strong> Nhận đúng một trường hợp bình thường. <strong>FP (False Positive):</strong> Báo nhầm. <strong>FN (False Negative):</strong> Bỏ sót sự cố.</p>
+<p><span class="math-display" role="math" aria-label="\mathrm{Accuracy}=\frac{TP+TN}{TP+TN+FP+FN}=84\%"><img loading="lazy" decoding="async" src="assets/math/1dd4e4961ac6f3.svg" alt="\mathrm{Accuracy}=\frac{TP+TN}{TP+TN+FP+FN}=84\%"></span></p>
+<p><span class="math-display" role="math" aria-label="\mathrm{Precision}=\frac{TP}{TP+FP}\approx70.6\%"><img loading="lazy" decoding="async" src="assets/math/54978e03fdeab3.svg" alt="\mathrm{Precision}=\frac{TP}{TP+FP}\approx70.6\%"></span></p>
+<p><span class="math-display" role="math" aria-label="\mathrm{Recall}=\frac{TP}{TP+FN}=80\%"><img loading="lazy" decoding="async" src="assets/math/9e18367db75496.svg" alt="\mathrm{Recall}=\frac{TP}{TP+FN}=80\%"></span></p>
+<p><span class="math-display" role="math" aria-label="\mathrm{F1}=\frac{2TP}{2TP+FP+FN}=75\%"><img loading="lazy" decoding="async" src="assets/math/d8d4b393c56664.svg" alt="\mathrm{F1}=\frac{2TP}{2TP+FP+FN}=75\%"></span></p>
+<p><strong>Precision</strong> đánh giá độ đáng tin của các cảnh báo; <strong>Recall</strong> đánh giá khả năng tìm hết sự cố; <strong>F1</strong> kết hợp hai chỉ số theo trung bình điều hòa. Accuracy tính cả TN, nên dễ gây hiểu nhầm trong dữ liệu mất cân bằng.</p>
+<h3 id="c4-tinh-huong-de-nho-chuong-bao-banh-bien-mat">Tình huống dễ nhớ: chuông báo bánh biến mất</h3>
+<p>Ở ký túc xá, chiếc camera theo dõi khay bánh: <strong>báo có bánh bị lấy = lớp 1</strong>. Có bốn khả năng: bánh mất/camera báo (TP); bánh còn/camera báo (FP); bánh mất/camera im (FN); bánh còn/camera im (TN). Đọc một phút rồi nhìn hình:</p>
+<p><img alt="Câu chuyện bốn ô TP, FP, FN, TN" src="assets/figures/bon-o-banh-bien-mat.svg"/></p>
+<p>Điều đáng nhớ không chỉ là tên các ô, mà là <strong>ai chịu hậu quả của dự báo sai</strong>: FP khiến cả phòng chạy đi tìm “thủ phạm” khi chẳng có chuyện gì; FN khiến chủ bánh không được cảnh báo. Trong hệ thống thật, phải phân biệt hành vi được quan sát với suy đoán về người gây ra sự cố.</p>
+<p>Từ bốn ô này có thể suy ra Accuracy, Precision, Recall, F1, FPR, FNR. Nếu chỉ muốn ôn kỹ cách đổi mẫu số và các trường hợp vui khác, mở <strong><a href="#ml/ml-a-bon-o-nen-tang-confusion-matrix">Sổ tay ML</a></strong>.</p>
+<h2 id="c4-4-accuracy-cao-chua-chac-tot">4. Accuracy cao chưa chắc tốt</h2>
+<p>Giả sử 1.000 giao dịch, 50 gian lận, 950 hợp lệ. Mô hình <strong>luôn nói “không gian lận”</strong> đạt:</p>
+<p><span class="math-display" role="math" aria-label="\mathrm{Accuracy}=\frac{950}{1000}=95\%"><img loading="lazy" decoding="async" src="assets/math/a49cebc5f484f8.svg" alt="\mathrm{Accuracy}=\frac{950}{1000}=95\%"></span></p>
+<p>Nhưng <strong>Recall = 0%</strong>: nó không phát hiện được một gian lận nào. Hơn nữa, nếu không phát ra cảnh báo nào thì Precision có mẫu số bằng 0; phải ghi rõ quy ước của thư viện khi báo cáo.</p>
+<blockquote>
+<p><strong>Bài học:</strong> Trong bài toán hiếm, hãy xem số TP, FP, FN, TN; sau đó mới đọc Precision, Recall, F1, FPR và chi phí nghiệp vụ. Không nên khoe “95% chính xác” khi bỏ sót toàn bộ sự cố.</p>
+</blockquote>
+<h2 id="c4-5-danh-gia-hoi-quy-bang-sai-so-co-don-vi">5. Đánh giá hồi quy bằng sai số có đơn vị</h2>
+<p>Giả sử dự báo tải tại ba thời điểm:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Thực tế (Mbit/s)</th>
+<th style="text-align:right">Dự báo</th>
+<th style="text-align:right">Sai số tuyệt đối</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">50</td>
+<td style="text-align:right">53</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td style="text-align:right">70</td>
+<td style="text-align:right">65</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td style="text-align:right">80</td>
+<td style="text-align:right">84</td>
+<td style="text-align:right">4</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math-display" role="math" aria-label="\mathrm{MAE}=\frac{3+5+4}{3}=4\ \mathrm{Mbit/s}"><img loading="lazy" decoding="async" src="assets/math/6ade3e2550ac66.svg" alt="\mathrm{MAE}=\frac{3+5+4}{3}=4\ \mathrm{Mbit/s}"></span></p>
+<p>MAE cho biết trung bình sai lệch tuyệt đối bao nhiêu <strong>theo đúng đơn vị của biến mục tiêu</strong>. RMSE phạt các sai số lớn mạnh hơn; không nên so MAE với F1 vì chúng đo hai vấn đề khác nhau.</p>
+<h3 id="c4-vi-du-cung-f1-nhung-khong-cung-hau-qua">Ví dụ cùng F1 nhưng không cùng hậu quả</h3>
+<p>Trong 140 phiên giám sát gồm 40 phiên có sự cố, bộ A có TP=20, FP=5, FN=20; bộ B có TP=32, FP=32, FN=8. Cả hai đều có <strong>F1 ≈ 61,5%</strong> nhưng A báo oan ít, B bỏ sót ít. Nếu bỏ sót gây mất điện cả phân xưởng, ưu tiên một bộ cảnh báo có thể khác với hệ thống mà mỗi cảnh báo nhầm phải dừng dây chuyền.</p>
+<p><strong>Cách tự học:</strong> Trước khi kết luận F1 của mô hình nào tốt, hãy đọc <strong>FP và FN bằng con số tuyệt đối</strong>; hỏi nhầm một lần hoặc bỏ sót một lần khiến ai phải làm gì.</p>
+<h2 id="c4-6-nguong-du-bao-thay-doi-dieu-gi">6. Ngưỡng dự báo thay đổi điều gì?</h2>
+<p>Mô hình có thể trả điểm nguy cơ từ 0 tới 1. Với ngưỡng 0,3, thường có nhiều mẫu được cảnh báo hơn so với ngưỡng 0,7. Khi giảm ngưỡng, <strong>Recall có xu hướng tăng</strong> nhưng cảnh báo nhầm cũng có thể tăng. Kết quả thực tế phụ thuộc phân bố điểm và nhãn.</p>
+<p><strong>Nguyên tắc:</strong> Dùng Train để học; Validation để chọn ngưỡng và điều chỉnh; Test để đánh giá cuối cùng một lần trên cùng điều kiện. Không chọn ngưỡng theo Test rồi dùng lại Test làm bằng chứng khách quan.</p>
+<h2 id="c4-7-hinh-minh-hoa-tu-thuc-hanh">7. Hình minh họa từ thực hành</h2>
+<p><img alt="Minh họa Precision và Recall khi ngưỡng cảnh báo thay đổi" src="assets/figures/threshold_tradeoff.svg"/></p>
+<p>Đồ thị dùng <strong>một bộ số minh họa sư phạm</strong> để giải thích hướng đánh đổi, không phải số đo từ một mô hình được triển khai thực tế. Hãy chú ý đường Precision/Recall có thể không đơn điệu tuyệt đối trên từng mẫu nhỏ.</p>
+<h2 id="c4-8-k-means-va-phat-hien-bat-thuong">8. K-means và phát hiện bất thường</h2>
+<p>K-means nhóm những điểm dữ liệu gần nhau theo thước đo khoảng cách đã lựa chọn. Đặc trưng có thang đo khác nhau thường cần chuẩn hóa để biến có đơn vị lớn không chi phối khoảng cách. <strong>Silhouette Score</strong> có thể hỗ trợ đọc độ tách cụm, nhưng cụm đẹp không mặc nhiên có giá trị nghiệp vụ.</p>
+<p>Isolation Forest tập trung phát hiện điểm khác biệt so với mẫu hình thông thường. Một giao dịch hiếm, một lần nhiệt độ tăng hoặc một người nhắn tin lúc 2 giờ sáng đều có thể khác thường; <strong>khác thường không tự động có nghĩa nguy hiểm</strong>.</p>
+<h2 id="c4-9-cung-mot-cong-thuc-ba-nghe-nghiep-khac-nhau">9. Cùng một công thức, ba nghề nghiệp khác nhau</h2>
+<p>Giữ nguyên ma trận nhầm lẫn <strong>TP = 24, FP = 10, FN = 6, TN = 60</strong>; chỉ thay cách định nghĩa lớp dương và hậu quả nghiệp vụ:</p>
+<table>
+<thead>
+<tr>
+<th>Bối cảnh</th>
+<th>Lớp dương (1)</th>
+<th>FP — báo nhầm</th>
+<th>FN — bỏ sót</th>
+<th>Cần ưu tiên xem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ngân hàng</td>
+<td>Giao dịch gian lận</td>
+<td>Chặn nhầm giao dịch tốt</td>
+<td>Để lọt gian lận</td>
+<td>Precision, Recall, chi phí</td>
+</tr>
+<tr>
+<td>Nhà máy</td>
+<td>Thiết bị cần bảo trì</td>
+<td>Gọi thợ không cần thiết</td>
+<td>Máy hỏng không được kiểm tra</td>
+<td>Recall, FNR, thời gian dừng</td>
+</tr>
+<tr>
+<td>Hộp thư</td>
+<td>Email là spam</td>
+<td>Đưa thư quan trọng vào spam</td>
+<td>Spam lọt hộp thư</td>
+<td>Precision, FPR và tác động</td>
+</tr>
+</tbody>
+</table>
+<p>Các công thức đều vẫn cho Accuracy 84%, Precision 70,6%, Recall 80%, F1 75%. <strong>Nhưng cùng một điểm số không tự động tạo ra cùng một quyết định tốt</strong>, vì hậu quả của FP/FN khác nhau.</p>
+<h3 id="c4-cach-hoc-nhanh-mot-chi-so-trong-ba-cau">Cách học nhanh một chỉ số trong ba câu</h3>
+<p><strong>Câu 1 — Dùng để làm gì?</strong> Recall giúp xem trong số các sự cố thật, bao nhiêu sự cố đã được nhận ra.</p>
+<p><strong>Câu 2 — Kết quả có nghĩa gì?</strong> Recall 80% nghĩa là tìm được 24 trong 30 trường hợp thật và còn 6 trường hợp bị bỏ sót.</p>
+<p><strong>Câu 3 — Khi nào không dùng riêng?</strong> Không nên chỉ tối đa Recall nếu một cảnh báo nhầm có thể gây hậu quả lớn: ví dụ khóa tài khoản của người dùng thật hoặc từ chối nhầm thanh toán.</p>
+<blockquote>
+<p><strong>Ví dụ hài hước:</strong> Ứng dụng gắn nhãn những tin nhắn “Ừ, để anh xem” thành “sẽ thực hiện việc đó”. Một kết quả Precision cao cũng chỉ nói mô hình đoán đúng <em>nhãn hành động quan sát được</em> trong bộ dữ liệu đã định nghĩa; không chứng minh mô hình đọc được suy nghĩ hay lời hứa của ai đó.</p>
+</blockquote>
+<h2 id="c4-ghi-nho-chuong-4">Ghi nhớ Chương 4</h2>
+<p>Trước khi tin một con số ML, hãy hỏi: <strong>Bài toán hồi quy hay phân loại? Lớp dương là gì? Train/Validation/Test đã tách đúng chưa? Có baseline không? Đã chọn metric phù hợp chưa?</strong> Nếu quên công thức, vào mục <strong>Sổ tay ML</strong> để tra ngay.</p>
+</article><div class="endnav" data-endnav="c4"></div></div></section>
+<section class="page" id="page-c5" data-page="c5" tabindex="-1" aria-label="Chương 5. Cloud, Edge, IoT và Digital Twin"><div class="reading"><article class="prose"><h1>Chương 5. Cloud, Edge, IoT và Digital Twin</h1><details class="toc"><summary>Mục lục nội dung</summary><div class="toc-links"><a class="toc-link h2" href="#c5/c5-1-mot-so-do-cam-bien-di-qua-nhung-dau">1. Một số đo cảm biến đi qua những đâu?</a><a class="toc-link h2" href="#c5/c5-2-du-lieu-iot-thieu-va-trung">2. Dữ liệu IoT thiếu và trùng</a><a class="toc-link h2" href="#c5/c5-3-digital-twin-la-gi">3. Digital Twin là gì?</a><a class="toc-link h2" href="#c5/c5-4-vi-sao-can-ca-mae-va-confusion-matrix">4. Vì sao cần cả MAE và Confusion Matrix?</a><a class="toc-link h2" href="#c5/c5-5-edge-cloud-split-mot-mo-hinh-tot-chua-chac-la-he-thong-tot-nhat">5. Edge–Cloud–Split: một mô hình tốt chưa chắc là hệ thống tốt nhất</a><a class="toc-link h2" href="#c5/c5-6-lien-he-nghe-nghiep">6. Liên hệ nghề nghiệp</a><a class="toc-link h2" href="#c5/c5-7-tu-ma-tran-nham-lan-den-quyet-dinh-kiem-tra-thiet-bi">7. Từ ma trận nhầm lẫn đến quyết định kiểm tra thiết bị</a><a class="toc-link h2" href="#c5/c5-vi-du-doi-thuong-cam-bien-nhiet-tinh-hon-ca-bao-ve">Ví dụ đời thường: cảm biến “nhiệt tình” hơn cả bảo vệ</a><a class="toc-link h2" href="#c5/c5-ghi-nho-chuong-5">Ghi nhớ Chương 5</a></div></details>
+<h2 id="c5-1-mot-so-do-cam-bien-di-qua-nhung-dau">1. Một số đo cảm biến đi qua những đâu?</h2>
+<p>Thiết bị <strong>IoT</strong> ghi nhiệt độ, thời điểm đo và mã thiết bị. <strong>Gateway</strong> thu thập và chuyển tiếp; <strong>Edge</strong> có thể xử lý gần nguồn dữ liệu; <strong>Cloud</strong> thuận tiện cho lưu trữ và phân tích tập trung. Chỗ đặt việc xử lý ảnh hưởng đến độ trễ, băng thông, năng lực tính toán, chi phí và khả năng hoạt động khi mất kết nối WAN.</p>
+<p>Ví dụ hệ thống điều hòa ghi dữ liệu từ ba thiết bị AHU. Nếu một bản tin gửi lại sau khi chưa nhận ACK, Server cần phân biệt <strong>dòng dữ liệu nhận được</strong> và <strong>sự kiện duy nhất</strong>.</p>
+<h2 id="c5-2-du-lieu-iot-thieu-va-trung">2. Dữ liệu IoT thiếu và trùng</h2>
+<p>Trong mô phỏng Chương 5, có <strong>360 mẫu dự kiến</strong> (3 AHU × 120 thời điểm). Server nhận <strong>360 dòng</strong>, nhưng có <strong>3 bản ghi trùng</strong>, còn <strong>357 sự kiện duy nhất</strong>. Thiết bị AHU-02 thiếu mẫu ở các thời điểm 15, 16 và 82.</p>
+<p>Con số 360 dòng nhận được không chứng minh dữ liệu đầy đủ. Cần kiểm tra mã thiết bị, thời điểm hoặc số thứ tự để biết bản ghi nào trùng, thiếu hay sai thời điểm.</p>
+<p><strong>Mẹo nhớ:</strong> “Đếm số thư trong hộp thư” không cho biết có bao nhiêu tin nhắn khác nhau; một người gửi lại ba lần vẫn chỉ là một nội dung.</p>
+<h2 id="c5-3-digital-twin-la-gi">3. Digital Twin là gì?</h2>
+<p><strong>Digital Twin (bản sao số)</strong> liên kết trạng thái và mô hình của một đối tượng với dữ liệu quan sát. Trong ví dụ giảng dạy, đối tượng là phòng điều hòa; mô hình vật lý dự báo nhiệt độ bước tiếp theo, còn ML học phần sai lệch có quy luật mà mô hình vật lý chưa mô tả hết.</p>
+<p><span class="math-display" role="math" aria-label="\widehat T_{hybrid}=\widehat T_{physics}+\widehat e_{ML}"><img loading="lazy" decoding="async" src="assets/math/61e29fd5214c35.svg" alt="\widehat T_{hybrid}=\widehat T_{physics}+\widehat e_{ML}"></span></p>
+<p>Ví dụ: dự báo vật lý 24,7°C, ML hiệu chỉnh +0,2°C thì dự báo kết hợp là 24,9°C. Nếu cảm biến báo 25,4°C, residual tuyệt đối là 0,5°C. Nếu ngưỡng cảnh báo đã xác lập là 0,22°C, chương trình phát cảnh báo.</p>
+<p><strong>Không nên suy luận quá mức:</strong> Residual tăng có thể do sensor lỗi, môi trường thay đổi, nhiễu đo hoặc mô hình chưa phù hợp; không đủ chứng cứ để kết luận có tấn công mạng.</p>
+<h2 id="c5-4-vi-sao-can-ca-mae-va-confusion-matrix">4. Vì sao cần cả MAE và Confusion Matrix?</h2>
+<p>Trên dữ liệu mô phỏng của Ví dụ 5.3, MAE dự báo nhiệt độ ở phần kiểm thử bình thường giảm từ <strong>0,2005°C</strong> (mô hình vật lý) xuống <strong>0,0711°C</strong> (mô hình kết hợp).</p>
+<p>Nhưng hệ thống còn dùng residual để cảnh báo lỗi cảm biến. Kết quả trên 360 bước Test (40 bước có lỗi được chèn, 320 bước bình thường):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align:right">Dự báo bình thường</th>
+<th style="text-align:right">Dự báo lỗi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thực tế bình thường</td>
+<td style="text-align:right">TN = 318</td>
+<td style="text-align:right">FP = 2</td>
+</tr>
+<tr>
+<td>Thực tế có lỗi</td>
+<td style="text-align:right">FN = 0</td>
+<td style="text-align:right">TP = 40</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math-display" role="math" aria-label="\mathrm{Precision}=\frac{40}{40+2}\approx95.24\%"><img loading="lazy" decoding="async" src="assets/math/6535b15d6286ec.svg" alt="\mathrm{Precision}=\frac{40}{40+2}\approx95.24\%"></span></p>
+<p><span class="math-display" role="math" aria-label="\mathrm{Recall}=\frac{40}{40+0}=100\%"><img loading="lazy" decoding="async" src="assets/math/7adb20210f97b7.svg" alt="\mathrm{Recall}=\frac{40}{40+0}=100\%"></span></p>
+<p><span class="math-display" role="math" aria-label="\mathrm{F1}=\frac{2\times40}{2\times40+2+0}\approx97.56\%"><img loading="lazy" decoding="async" src="assets/math/07160078d65139.svg" alt="\mathrm{F1}=\frac{2\times40}{2\times40+2+0}\approx97.56\%"></span></p>
+<p><strong>MAE</strong> trả lời “dự báo nhiệt độ sai lệch trung bình bao nhiêu độ C?”; <strong>Recall/F1</strong> trả lời “cảnh báo lỗi tốt đến đâu?”. Không thay một nhóm metric bằng nhóm còn lại.</p>
+<p><img alt="MAE của hai phương án Digital Twin" src="assets/figures/digital_twin_mae.svg"/></p>
+<h2 id="c5-5-edge-cloud-split-mot-mo-hinh-tot-chua-chac-la-he-thong-tot-nhat">5. Edge–Cloud–Split: một mô hình tốt chưa chắc là hệ thống tốt nhất</h2>
+<p>Ví dụ 5.4 sử dụng 600 cửa sổ Test mô phỏng. Các chỉ số về độ trễ và payload được <strong>giả định theo mô hình</strong>; điểm F1 được tính từ dự báo ML.</p>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th style="text-align:right">F1</th>
+<th style="text-align:right">Trễ trung bình</th>
+<th style="text-align:right">P95</th>
+<th style="text-align:right">Byte gửi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Edge</td>
+<td style="text-align:right">0,627</td>
+<td style="text-align:right">3,0 ms</td>
+<td style="text-align:right">3 ms</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Cloud</td>
+<td style="text-align:right">0,851</td>
+<td style="text-align:right">53,0 ms</td>
+<td style="text-align:right">53 ms</td>
+<td style="text-align:right">720.000</td>
+</tr>
+<tr>
+<td>Split</td>
+<td style="text-align:right">0,826</td>
+<td style="text-align:right">36,8 ms</td>
+<td style="text-align:right">56 ms</td>
+<td style="text-align:right">24.512</td>
+</tr>
+</tbody>
+</table>
+<p>Split giảm mạnh dữ liệu gửi đi và trễ trung bình so với Cloud, nhưng P95 ở ví dụ này lại <strong>cao hơn</strong> Cloud (56 so với 53 ms). Đây là minh họa rằng tối ưu trung bình không bảo đảm tốt nhất ở phần đuôi độ trễ.</p>
+<p><img alt="So sánh F1, độ trễ mô phỏng của Edge, Cloud và Split" src="assets/figures/edge_cloud_split.svg"/></p>
+<h2 id="c5-6-lien-he-nghe-nghiep">6. Liên hệ nghề nghiệp</h2>
+<p>Ở nhà máy, phát hiện lỗi sensor có thể cần Recall cao để không bỏ sót hỏng hóc. Trong hệ thống giám sát điện năng tại nhà, FP quá nhiều khiến người dùng tắt thông báo. Trong nông nghiệp thông minh, mạng WAN yếu làm xử lý tại Edge có lợi. Những quyết định này dùng chung kiến thức ML nhưng <strong>trọng số nghiệp vụ khác nhau</strong>.</p>
+<h2 id="c5-7-tu-ma-tran-nham-lan-den-quyet-dinh-kiem-tra-thiet-bi">7. Từ ma trận nhầm lẫn đến quyết định kiểm tra thiết bị</h2>
+<p>Với <strong>40 lỗi được chèn</strong> và <strong>320 bước bình thường</strong> trong ví dụ Digital Twin:</p>
+<p><span class="math-display" role="math" aria-label="\mathrm{FPR}=\frac{2}{318+2}=0.625\%"><img loading="lazy" decoding="async" src="assets/math/a6a5327b2b8a60.svg" alt="\mathrm{FPR}=\frac{2}{318+2}=0.625\%"></span></p>
+<p><span class="math-display" role="math" aria-label="\mathrm{Specificity}=\frac{318}{318+2}=99.375\%"><img loading="lazy" decoding="async" src="assets/math/33afe01972f7d5.svg" alt="\mathrm{Specificity}=\frac{318}{318+2}=99.375\%"></span></p>
+<p><span class="math-display" role="math" aria-label="\mathrm{FNR}=\frac{0}{40+0}=0\%"><img loading="lazy" decoding="async" src="assets/math/8e75de144b6089.svg" alt="\mathrm{FNR}=\frac{0}{40+0}=0\%"></span></p>
+<p><strong>Vì sao dùng?</strong> FPR cho biết tỷ lệ báo nhầm <em>trong số các bước thật sự bình thường</em>; còn Precision cho biết tỷ lệ cảnh báo đúng <em>trong số các cảnh báo đã phát</em>. <strong>Kết quả nói gì?</strong> Hai bước bình thường bị cảnh báo nhầm, còn không bỏ sót lỗi nào trong phép thử này. <strong>Khi không nên dùng?</strong> Không được lấy Recall 100% trên dữ liệu lỗi chèn để tuyên bố sẽ phát hiện 100% sự cố cảm biến thực tế.</p>
+<p><strong>Ví dụ dễ nhớ:</strong> Một chiếc tủ lạnh thông minh báo “cửa chưa đóng” khi người dùng chỉ mở vài giây. Nếu cảnh báo liên tục thì Precision trong trải nghiệm thực tế có thể bị ảnh hưởng, dù hệ thống rất nhạy. Muốn thiết kế thông báo tốt phải kiểm tra cả FP, FN, thời gian trễ và thói quen người dùng.</p>
+<blockquote>
+<p><strong>Phân biệt:</strong> MAE giảm nghĩa là dự báo nhiệt độ bình thường chính xác hơn trên tập kiểm thử đã chọn. Điều đó không tự bảo đảm cảnh báo lỗi tốt; để đánh giá cảnh báo vẫn cần Confusion Matrix và dữ liệu có nhãn lỗi.</p>
+</blockquote>
+<h2 id="c5-vi-du-doi-thuong-cam-bien-nhiet-tinh-hon-ca-bao-ve">Ví dụ đời thường: cảm biến “nhiệt tình” hơn cả bảo vệ</h2>
+<p>Một cảm biến kho lạnh liên tục gọi điện cho người trực vì <strong>tưởng cửa đang mở</strong>. Hôm đầu, 10 lần báo thì 9 lần là cửa vẫn đóng. Người trực sẽ thắc mắc <strong>Precision</strong> chứ không chỉ Recall. Ngược lại, khi cửa thật sự mở mà hệ thống bỏ sót, điều cần kiểm tra là <strong>FN, Recall, FNR</strong>.</p>
+<p>Nếu hệ thống còn dự báo nhiệt độ, hai câu hỏi phải tách biệt:</p>
+<ul>
+<li><strong>MAE</strong>: dự báo lệch nhiệt độ thực tế trung bình bao nhiêu độ C?</li>
+<li><strong>F1/Recall</strong>: cảnh báo “cửa mở / nhiệt độ bất thường” có đúng và có bỏ sót không?</li>
+</ul>
+<p>Không dùng F1 để kết luận mô hình dự báo nhiệt độ liên tục tốt hơn, cũng không dùng MAE một mình để kết luận bộ cảnh báo an toàn.</p>
+<h2 id="c5-ghi-nho-chuong-5">Ghi nhớ Chương 5</h2>
+<p><strong>Telemetry</strong> cần kiểm tra trùng/thiếu; <strong>Digital Twin</strong> kết hợp dữ liệu với mô hình; <strong>MAE</strong> đánh giá dự báo số, <strong>Precision/Recall/F1</strong> đánh giá cảnh báo; <strong>F1 và P95</strong> phải cùng được xem khi chọn Edge, Cloud hay Split.</p>
+</article><div class="endnav" data-endnav="c5"></div></div></section>
+<section class="page" id="page-c6" data-page="c6" tabindex="-1" aria-label="Chương 6. NFV, SFC và điều phối thông minh"><div class="reading"><article class="prose"><h1>Chương 6. NFV, SFC và điều phối thông minh</h1><details class="toc"><summary>Mục lục nội dung</summary><div class="toc-links"><a class="toc-link h2" href="#c6/c6-1-chuc-nang-mang-khong-nhat-thiet-la-mot-hop-phan-cung">1. Chức năng mạng không nhất thiết là một hộp phần cứng</a><a class="toc-link h2" href="#c6/c6-2-vi-sao-chon-duong-di-can-biet-ca-bang-thong">2. Vì sao chọn đường đi cần biết cả băng thông?</a><a class="toc-link h2" href="#c6/c6-3-dat-hai-vnf-phuong-an-re-chua-chac-hop-le">3. Đặt hai VNF: phương án rẻ chưa chắc hợp lệ</a><a class="toc-link h2" href="#c6/c6-4-doc-ket-qua-dieu-phoi-acceptance-ratio-khong-phai-accuracy">4. Đọc kết quả điều phối: Acceptance Ratio không phải Accuracy</a><a class="toc-link h2" href="#c6/c6-5-ml-du-bao-tai-chinh-sach-quyet-dinh-so-instance">5. ML dự báo tải, chính sách quyết định số instance</a><a class="toc-link h2" href="#c6/c6-6-cung-du-bao-tai-hai-kieu-danh-gia">6. Cùng dự báo tải, hai kiểu đánh giá</a><a class="toc-link h2" href="#c6/c6-7-tinh-them-cac-chi-so-de-hieu-danh-doi-nguong">7. Tính thêm các chỉ số để hiểu đánh đổi ngưỡng</a><a class="toc-link h2" href="#c6/c6-vi-du-de-nho-dat-taxi-qua-it-hay-qua-nhieu">Ví dụ dễ nhớ: đặt taxi quá ít hay quá nhiều?</a><a class="toc-link h2" href="#c6/c6-ghi-nho-chuong-6">Ghi nhớ Chương 6</a></div></details>
+<h2 id="c6-1-chuc-nang-mang-khong-nhat-thiet-la-mot-hop-phan-cung">1. Chức năng mạng không nhất thiết là một hộp phần cứng</h2>
+<p><strong>SDN</strong> tách logic điều khiển khỏi việc chuyển tiếp lưu lượng. <strong>NFV</strong> triển khai những chức năng mạng bằng phần mềm trên hạ tầng tài nguyên dùng chung. Một <strong>VNF</strong> có thể là firewall, IDS hoặc cân bằng tải. <strong>SFC (Service Function Chaining)</strong> xác định thứ tự đi qua các chức năng, ví dụ Firewall → IDS → đích.</p>
+<p>Không nên đồng nhất SDN với NFV: SDN giúp điều khiển đường đi; NFV giúp triển khai chức năng. Bộ điều phối cần xét CPU, băng thông, độ trễ và chi phí.</p>
+<h2 id="c6-2-vi-sao-chon-duong-di-can-biet-ca-bang-thong">2. Vì sao chọn đường đi cần biết cả băng thông?</h2>
+<p>Trong đồ thị mô phỏng bốn nút A–B–C–D của notebook:</p>
+<table>
+<thead>
+<tr>
+<th>Nhu cầu băng thông</th>
+<th>Đường được chọn</th>
+<th style="text-align:right">Độ trễ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 Mbit/s</td>
+<td>A–B–C–D</td>
+<td style="text-align:right">6 ms</td>
+</tr>
+<tr>
+<td>7 Mbit/s</td>
+<td>A–B–D</td>
+<td style="text-align:right">7 ms</td>
+</tr>
+<tr>
+<td>9 Mbit/s</td>
+<td>Không có đường khả thi</td>
+<td style="text-align:right">—</td>
+</tr>
+</tbody>
+</table>
+<p>Dijkstra có thể tìm đường ngắn theo độ trễ <strong>sau khi lọc các cạnh không đủ băng thông</strong>. Đường ngắn nhất về khoảng cách không hữu ích nếu không đáp ứng được nhu cầu truyền.</p>
+<h2 id="c6-3-dat-hai-vnf-phuong-an-re-chua-chac-hop-le">3. Đặt hai VNF: phương án rẻ chưa chắc hợp lệ</h2>
+<p>Giả sử VNF đầu cần 2 vCPU, VNF tiếp theo cần 3 vCPU; host B có 4 vCPU, host C có 5 vCPU. Các cách đặt lên B/C cần được kiểm tra cùng đường nối và giới hạn trễ.</p>
+<table>
+<thead>
+<tr>
+<th>Giới hạn độ trễ</th>
+<th>Phương án phù hợp được chọn</th>
+<th style="text-align:right">Chi phí giả định</th>
+<th style="text-align:right">Trễ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8 ms</td>
+<td>B–C</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">8 ms</td>
+</tr>
+<tr>
+<td>10 ms</td>
+<td>C–C</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">9 ms</td>
+</tr>
+</tbody>
+</table>
+<p>Nếu chỉ chọn chi phí 5 khi giới hạn trễ là 8 ms, hệ thống sẽ vi phạm yêu cầu. Cần kiểm tra tính khả thi trước, rồi mới tối ưu chi phí.</p>
+<h2 id="c6-4-doc-ket-qua-dieu-phoi-acceptance-ratio-khong-phai-accuracy">4. Đọc kết quả điều phối: Acceptance Ratio không phải Accuracy</h2>
+<p>Trong Ví dụ 6.3, ba phương pháp nhận cùng chuỗi 125 yêu cầu mô phỏng:</p>
+<table>
+<thead>
+<tr>
+<th>Phương pháp</th>
+<th style="text-align:right">Nhận</th>
+<th style="text-align:right">Acceptance Ratio</th>
+<th style="text-align:right">Chi phí/đơn nhận</th>
+<th style="text-align:right">Độ trễ TB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Random</td>
+<td style="text-align:right">50</td>
+<td style="text-align:right">40,0%</td>
+<td style="text-align:right">14,78</td>
+<td style="text-align:right">12,44 ms</td>
+</tr>
+<tr>
+<td>Greedy</td>
+<td style="text-align:right">37</td>
+<td style="text-align:right">29,6%</td>
+<td style="text-align:right">9,11</td>
+<td style="text-align:right">12,78 ms</td>
+</tr>
+<tr>
+<td>GA-Repair</td>
+<td style="text-align:right">71</td>
+<td style="text-align:right">56,8%</td>
+<td style="text-align:right">13,72</td>
+<td style="text-align:right">11,08 ms</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Tỷ lệ tiếp nhận của ba phương pháp điều phối" src="assets/figures/nfv_acceptance.svg"/></p>
+<p><strong>Acceptance Ratio (AR)</strong> = số yêu cầu dịch vụ được tiếp nhận / tổng yêu cầu. Đây là chỉ số <strong>điều phối</strong>, không phải Accuracy của mô hình ML. Greedy có tổng chi phí thấp hơn một phần vì nhận ít yêu cầu hơn; so tổng chi phí mà bỏ qua số yêu cầu nhận sẽ gây hiểu nhầm.</p>
+<p>Đồng thời, GA-Repair trong ví dụ có ngân sách tìm kiếm lớn hơn. Kết quả này không chứng minh GA luôn tốt hơn trên mọi mạng.</p>
+<h2 id="c6-5-ml-du-bao-tai-chinh-sach-quyet-dinh-so-instance">5. ML dự báo tải, chính sách quyết định số instance</h2>
+<p>Ví dụ 6.4 sử dụng chuỗi tải mạng, chia <strong>Train/Validation/Test theo thời gian</strong>. Hai cách dự báo:</p>
+<ul>
+<li><strong>Persistence:</strong> dùng tải gần nhất làm dự báo cho bước tiếp theo.</li>
+<li><strong>Random Forest:</strong> kết hợp nhiều cây quyết định, học từ tải trước đó và các thông tin thời gian.</li>
+</ul>
+<p>Trên 300 bước Test mô phỏng: MAE Persistence là <strong>5,21 Mbit/s</strong>, Random Forest là <strong>3,37 Mbit/s</strong>. Random Forest dự báo sát hơn trong thực nghiệm này.</p>
+<p>Tuy nhiên, <strong>dự báo không tự cấp phát tài nguyên</strong>. Ví dụ tải dự báo 73 Mbit/s, biên dự phòng 8 Mbit/s, mỗi instance xử lý 20 Mbit/s:</p>
+<p><span class="math-display" role="math" aria-label="n=\left\lceil\frac{73+8}{20}\right\rceil=5"><img loading="lazy" decoding="async" src="assets/math/2d96a6fe661c3a.svg" alt="n=\left\lceil\frac{73+8}{20}\right\rceil=5"></span></p>
+<p>Năng lực chuẩn bị là 100 Mbit/s. Nếu dự báo thiếu có thể gây quá tải, nếu dự báo dư kéo dài có thể tốn chi phí. Cần đánh giá <strong>tỷ lệ thiếu</strong> và <strong>mức cấp dư</strong>, không chỉ MAE.</p>
+<h2 id="c6-6-cung-du-bao-tai-hai-kieu-danh-gia">6. Cùng dự báo tải, hai kiểu đánh giá</h2>
+<p>Để ôn phân loại, ta có thể định nghĩa “tải cao thật” là tải thực tế từ <strong>80 Mbit/s</strong>. Sau đó lấy tải dự báo để phát cảnh báo tại một ngưỡng giả định. Khi giữ nguyên định nghĩa sự kiện thật và đổi ngưỡng cảnh báo, TP, FP, FN có thể thay đổi.</p>
+<table>
+<thead>
+<tr>
+<th>Ngưỡng phát cảnh báo</th>
+<th style="text-align:right">TP</th>
+<th style="text-align:right">FP</th>
+<th style="text-align:right">FN</th>
+<th style="text-align:right">Precision</th>
+<th style="text-align:right">Recall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>75 Mbit/s</td>
+<td style="text-align:right">88</td>
+<td style="text-align:right">72</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">55,0%</td>
+<td style="text-align:right">97,8%</td>
+</tr>
+<tr>
+<td>80 Mbit/s</td>
+<td style="text-align:right">72</td>
+<td style="text-align:right">39</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">64,9%</td>
+<td style="text-align:right">80,0%</td>
+</tr>
+</tbody>
+</table>
+<p>Đây là ví dụ của <strong>trade-off Precision–Recall</strong>. Sự kiện thật giữ nguyên; chỉ quyết định “phát cảnh báo khi nào” thay đổi. Trên hệ thống thật, lựa chọn ngưỡng phải thực hiện ở Validation, không dựa vào Test.</p>
+<h2 id="c6-7-tinh-them-cac-chi-so-de-hieu-danh-doi-nguong">7. Tính thêm các chỉ số để hiểu đánh đổi ngưỡng</h2>
+<p>Trong bảng vừa xem, Test có <strong>300 bước</strong>, gồm <strong>90 bước tải cao thật</strong> và <strong>210 bước bình thường</strong>. Từ TP, FP, FN có thể tính <span class="math-inline" role="math" aria-label="TN=210-FP"><img loading="lazy" decoding="async" src="assets/math/105a14c3e3e55a.svg" alt="TN=210-FP"></span>.</p>
+<table>
+<thead>
+<tr>
+<th>Chỉ số</th>
+<th style="text-align:right">Ngưỡng 75 Mbit/s</th>
+<th style="text-align:right">Ngưỡng 80 Mbit/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TN</td>
+<td style="text-align:right">138</td>
+<td style="text-align:right">171</td>
+</tr>
+<tr>
+<td>Accuracy</td>
+<td style="text-align:right"><span class="math-inline" role="math" aria-label="(88+138)/300\approx75.3\%"><img loading="lazy" decoding="async" src="assets/math/4baa05dfe08a21.svg" alt="(88+138)/300\approx75.3\%"></span></td>
+<td style="text-align:right"><span class="math-inline" role="math" aria-label="(72+171)/300=81.0\%"><img loading="lazy" decoding="async" src="assets/math/b44c41f8bf7f64.svg" alt="(72+171)/300=81.0\%"></span></td>
+</tr>
+<tr>
+<td>Specificity</td>
+<td style="text-align:right"><span class="math-inline" role="math" aria-label="138/210\approx65.7\%"><img loading="lazy" decoding="async" src="assets/math/0b98820aa59b95.svg" alt="138/210\approx65.7\%"></span></td>
+<td style="text-align:right"><span class="math-inline" role="math" aria-label="171/210\approx81.4\%"><img loading="lazy" decoding="async" src="assets/math/2a36410d2c21cd.svg" alt="171/210\approx81.4\%"></span></td>
+</tr>
+<tr>
+<td>F1</td>
+<td style="text-align:right"><span class="math-inline" role="math" aria-label="176/(176+72+2)=70.4\%"><img loading="lazy" decoding="async" src="assets/math/a1f242055f6f05.svg" alt="176/(176+72+2)=70.4\%"></span></td>
+<td style="text-align:right"><span class="math-inline" role="math" aria-label="144/(144+39+18)\approx71.6\%"><img loading="lazy" decoding="async" src="assets/math/36f67dec112532.svg" alt="144/(144+39+18)\approx71.6\%"></span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Vì sao xem nhiều metric?</strong> Ngưỡng 80 làm Accuracy và Precision cao hơn nhưng Recall giảm từ 97,8% xuống 80,0%. <strong>Kết quả nói gì?</strong> Chọn một ngưỡng là chọn cách đánh đổi <em>bỏ sót</em> và <em>báo nhầm</em>, không chỉ chọn con số F1 đẹp nhất. <strong>Khi không nên dùng Test để chọn?</strong> Khi đây là bước thiết kế ngưỡng vận hành: phải chọn trên Validation rồi mới báo kết quả Test.</p>
+<p><strong>Liên hệ một dịch vụ bán vé:</strong> “Khách truy cập nhiều” có thể là nhu cầu thật chứ không phải tấn công. ML dự báo tải cao giúp chuẩn bị năng lực; không thể chỉ vì điểm nguy cơ cao mà tự động chặn toàn bộ người mua vé.</p>
+<h2 id="c6-vi-du-de-nho-dat-taxi-qua-it-hay-qua-nhieu">Ví dụ dễ nhớ: đặt taxi quá ít hay quá nhiều?</h2>
+<p>Hãy xem dự báo tải mạng như dự báo số xe taxi cần điều đến một khu vực. <strong>Gọi quá ít xe</strong> khiến khách phải đợi (tương tự cấp thiếu băng thông); <strong>gọi quá nhiều xe</strong> khiến xe đứng không (tương tự cấp dư tài nguyên). MAE dự báo nhu cầu có thể thấp, nhưng một vài thời điểm cao điểm vẫn gây thiếu nghiêm trọng.</p>
+<p>Chính sách điều phối vì thế cần xem song song <strong>MAE/RMSE</strong>, tỷ lệ thiếu và mức cấp dư. Khi chuyển dự báo tải thành cảnh báo “cao/không cao”, mới sử dụng <strong>TP, FP, FN, TN, Precision, Recall, F1</strong>. Không phải một con số dự báo bất kỳ đều có Confusion Matrix sẵn.</p>
+<h2 id="c6-ghi-nho-chuong-6">Ghi nhớ Chương 6</h2>
+<p>NFV/SFC giải bài toán bố trí chức năng và đường truyền. <strong>AR, chi phí, độ trễ</strong> đánh giá điều phối; <strong>MAE</strong> đánh giá dự báo tải; <strong>Precision/Recall</strong> đánh giá cảnh báo tải cao. Ba nhóm chỉ số không thay thế nhau.</p>
+</article><div class="endnav" data-endnav="c6"></div></div></section>
+<section class="page" id="page-c7" data-page="c7" tabindex="-1" aria-label="Chương 7. Hiệu năng, an toàn và vận hành Internet thông minh"><div class="reading"><article class="prose"><h1>Chương 7. Hiệu năng, an toàn và vận hành Internet thông minh</h1><details class="toc"><summary>Mục lục nội dung</summary><div class="toc-links"><a class="toc-link h2" href="#c7/c7-1-dich-vu-tot-can-nhieu-hon-mot-mo-hinh-ml-tot">1. Dịch vụ “tốt” cần nhiều hơn một mô hình ML tốt</a><a class="toc-link h2" href="#c7/c7-2-sli-slo-sla-ba-tu-de-nham">2. SLI, SLO, SLA: ba từ dễ nhầm</a><a class="toc-link h2" href="#c7/c7-3-nhin-ket-qua-gia-lap-theo-gio-binh-thuong-va-cao-diem">3. Nhìn kết quả giả lập theo giờ bình thường và cao điểm</a><a class="toc-link h2" href="#c7/c7-4-authentication-khac-authorization">4. Authentication khác Authorization</a><a class="toc-link h2" href="#c7/c7-5-phat-hien-hanh-vi-rui-ro-luat-hay-random-forest">5. Phát hiện hành vi rủi ro: luật hay Random Forest?</a><a class="toc-link h2" href="#c7/c7-6-canary-va-release-gate-phat-hanh-khong-phai-tro-may-rui">6. Canary và Release Gate: phát hành không phải trò may rủi</a><a class="toc-link h2" href="#c7/c7-7-hinh-dung-vong-doi-hoan-chinh">7. Hình dung vòng đời hoàn chỉnh</a><a class="toc-link h2" href="#c7/c7-8-accuracy-cao-nhung-van-bo-sot-bai-hoc-cuoi-ve-ml">8. Accuracy cao nhưng vẫn bỏ sót: bài học cuối về ML</a><a class="toc-link h2" href="#c7/c7-vi-du-trong-van-phong-trien-khai-nhanh-thoi-khong-sao-dau">Ví dụ trong văn phòng: “triển khai nhanh thôi, không sao đâu!”</a><a class="toc-link h2" href="#c7/c7-ghi-nho-chuong-7">Ghi nhớ Chương 7</a></div></details>
+<h2 id="c7-1-dich-vu-tot-can-nhieu-hon-mot-mo-hinh-ml-tot">1. Dịch vụ “tốt” cần nhiều hơn một mô hình ML tốt</h2>
+<p>Dịch vụ Internet có thể đưa ra dự báo đúng, nhưng người dùng vẫn khó chịu vì phản hồi chậm, không truy cập được hoặc dữ liệu bị lộ. Vì vậy cần đánh giá ít nhất ba mặt: <strong>chất lượng ML</strong>, <strong>chất lượng dịch vụ</strong> và <strong>an toàn vận hành</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>Chỉ số thường gặp</th>
+<th>Câu hỏi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ML</td>
+<td>Precision, Recall, F1, MAE</td>
+<td>Mô hình dự báo tốt không?</td>
+</tr>
+<tr>
+<td>Hiệu năng</td>
+<td>Throughput, Goodput, Mean, P95</td>
+<td>Dịch vụ đủ nhanh không?</td>
+</tr>
+<tr>
+<td>Tin cậy</td>
+<td>SLI, SLO, Error Budget, Burn Rate</td>
+<td>Có đạt mục tiêu chất lượng không?</td>
+</tr>
+<tr>
+<td>An toàn</td>
+<td>Kiểm thử AuthN/AuthZ, lỗi nghiêm trọng</td>
+<td>Quyền và dữ liệu có được bảo vệ không?</td>
+</tr>
+</tbody>
+</table>
+<h2 id="c7-2-sli-slo-sla-ba-tu-de-nham">2. SLI, SLO, SLA: ba từ dễ nhầm</h2>
+<p><strong>SLI (Service Level Indicator)</strong> là chỉ số đo chất lượng dịch vụ. Ví dụ: tỷ lệ yêu cầu trả HTTP 200 trong không quá 200 ms.</p>
+<p><strong>SLO (Service Level Objective)</strong> là mức mục tiêu, ví dụ ít nhất 99% yêu cầu đạt SLI trong khoảng thời gian đã xác định.</p>
+<p><strong>SLA (Service Level Agreement)</strong> là thỏa thuận cam kết giữa các bên; có thể gắn điều khoản khi không đạt.</p>
+<p>Nếu trong 2.000 yêu cầu có 1.997 đạt:</p>
+<p><span class="math-display" role="math" aria-label="\mathrm{SLI}=\frac{1997}{2000}\times100\%=99.85\%"><img loading="lazy" decoding="async" src="assets/math/72fd0cb54f01db.svg" alt="\mathrm{SLI}=\frac{1997}{2000}\times100\%=99.85\%"></span></p>
+<p>Ngân sách lỗi với SLO 99% là <span class="math-inline" role="math" aria-label="2000\times(1-0.99)=20"><img loading="lazy" decoding="async" src="assets/math/70a813b7d7c44f.svg" alt="2000\times(1-0.99)=20"></span> yêu cầu không đạt. Vì có 3 yêu cầu không đạt, <strong>Burn Rate = 3/20 = 0,15</strong> trong cửa sổ minh họa.</p>
+<blockquote>
+<p><strong>Phân biệt:</strong> “Tỷ lệ lỗi = 0,15%” khác với “Burn Rate = 0,15 lần”. Burn Rate so tốc độ tiêu thụ ngân sách lỗi với mức cho phép; không phải phần trăm lỗi.</p>
+</blockquote>
+<h2 id="c7-3-nhin-ket-qua-gia-lap-theo-gio-binh-thuong-va-cao-diem">3. Nhìn kết quả giả lập theo giờ bình thường và cao điểm</h2>
+<table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th style="text-align:right">Yêu cầu</th>
+<th style="text-align:right">Không đạt</th>
+<th style="text-align:right">SLI</th>
+<th style="text-align:right">Burn Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normal</td>
+<td style="text-align:right">2.000</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">99,85%</td>
+<td style="text-align:right">0,15</td>
+</tr>
+<tr>
+<td>Peak</td>
+<td style="text-align:right">2.000</td>
+<td style="text-align:right">270</td>
+<td style="text-align:right">86,50%</td>
+<td style="text-align:right">13,50</td>
+</tr>
+<tr>
+<td>Cả hai</td>
+<td style="text-align:right">4.000</td>
+<td style="text-align:right">273</td>
+<td style="text-align:right">93,175%</td>
+<td style="text-align:right">6,825</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Tỷ lệ yêu cầu không đạt ở hai nhóm tải" src="assets/figures/slo_burn.svg"/></p>
+<p>Nếu chỉ nhìn thời gian trung bình, một số trường hợp trễ quá 200 ms hoặc timeout có thể bị che khuất. Khi tính SLI phải xác định rõ <strong>mẫu số yêu cầu thuộc phạm vi</strong>, không bỏ các yêu cầu thất bại chỉ vì chúng khó đo.</p>
+<h2 id="c7-4-authentication-khac-authorization">4. Authentication khác Authorization</h2>
+<p><strong>Authentication (AuthN):</strong> Người yêu cầu là ai? <strong>Authorization (AuthZ):</strong> Người đó được phép làm gì trên đối tượng cụ thể này?</p>
+<table>
+<thead>
+<tr>
+<th>Mã HTTP trong ví dụ</th>
+<th>Tình huống</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>200</code></td>
+<td>Có quyền, truy cập thành công</td>
+</tr>
+<tr>
+<td><code>401</code></td>
+<td>Thiếu hoặc sai thông tin xác thực</td>
+</tr>
+<tr>
+<td><code>403</code></td>
+<td>Đã xác thực nhưng không đủ quyền</td>
+</tr>
+<tr>
+<td><code>404</code></td>
+<td>Không có tài nguyên hoặc cố ý không tiết lộ sự tồn tại</td>
+</tr>
+<tr>
+<td><code>422</code></td>
+<td>Dữ liệu không đúng lược đồ đầu vào</td>
+</tr>
+</tbody>
+</table>
+<p>Ví dụ notebook kiểm thử <strong>7/7 tình huống</strong> quyền đọc cảm biến bằng token giả trong môi trường cục bộ. Đây không phải hệ thống xác thực sản xuất.</p>
+<h2 id="c7-5-phat-hien-hanh-vi-rui-ro-luat-hay-random-forest">5. Phát hiện hành vi rủi ro: luật hay Random Forest?</h2>
+<p>Trong Ví dụ 7.3, mỗi cửa sổ có số lần đăng nhập sai, số yêu cầu và số thao tác bị từ chối. Một luật chỉ dựa vào một đặc trưng; Random Forest dùng ba đặc trưng để phân loại.</p>
+<p>Trên cùng 900 cửa sổ Test mô phỏng:</p>
+<table>
+<thead>
+<tr>
+<th>Chỉ số</th>
+<th style="text-align:right">Luật ngưỡng</th>
+<th style="text-align:right">Random Forest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TP</td>
+<td style="text-align:right">34</td>
+<td style="text-align:right">77</td>
+</tr>
+<tr>
+<td>FP</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">9</td>
+</tr>
+<tr>
+<td>FN</td>
+<td style="text-align:right">52</td>
+<td style="text-align:right">9</td>
+</tr>
+<tr>
+<td>TN</td>
+<td style="text-align:right">800</td>
+<td style="text-align:right">805</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td style="text-align:right">70,8%</td>
+<td style="text-align:right">89,5%</td>
+</tr>
+<tr>
+<td>Recall</td>
+<td style="text-align:right">39,5%</td>
+<td style="text-align:right">89,5%</td>
+</tr>
+<tr>
+<td>F1</td>
+<td style="text-align:right">50,7%</td>
+<td style="text-align:right">89,5%</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Precision, Recall, F1 của hai phương pháp mô phỏng" src="assets/figures/risk_rule_rf.svg"/></p>
+<p>Cả hai phương pháp được chọn ngưỡng bằng Validation trước khi đánh giá trên Test. Trên dữ liệu mô phỏng này, Random Forest bỏ sót ít hơn rõ rệt. Không được suy ra rằng mô hình đã đủ tin cậy để phòng vệ trong môi trường thực tế.</p>
+<p><strong>Nhắc lại:</strong> FP là cửa sổ bình thường bị báo nhầm, FN là cửa sổ có rủi ro bị bỏ sót. Tùy nghiệp vụ, chi phí bỏ sót có thể cao gấp nhiều lần chi phí kiểm tra nhầm.</p>
+<h2 id="c7-6-canary-va-release-gate-phat-hanh-khong-phai-tro-may-rui">6. Canary và Release Gate: phát hành không phải trò may rủi</h2>
+<p><strong>Canary</strong> là cho một phần lưu lượng sử dụng phiên bản mới trước khi mở rộng. <strong>Release Gate</strong> so kết quả kiểm tra với các điều kiện đã định trước.</p>
+<table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Quyết định minh họa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chưa đủ 1.000 mẫu và không có lỗi nghiêm trọng</td>
+<td>HOLD</td>
+</tr>
+<tr>
+<td>Đủ mẫu, tỷ lệ không đạt không quá 1%, P95 không quá 200 ms, kiểm tra quan trọng đạt</td>
+<td>PROMOTE</td>
+</tr>
+<tr>
+<td>Có lỗi phân quyền nghiêm trọng hoặc mô hình không đạt yêu cầu</td>
+<td>ROLLBACK</td>
+</tr>
+<tr>
+<td>Đủ mẫu nhưng lỗi quá nhiều hoặc P95 vượt ngưỡng</td>
+<td>ROLLBACK</td>
+</tr>
+</tbody>
+</table>
+<p><strong>PROMOTE</strong> chỉ sang bước mở rộng tiếp theo, không phải bật ngay cho tất cả người dùng. <strong>ROLLBACK</strong> mã chương trình không nhất thiết tự khôi phục dữ liệu đã ghi.</p>
+<h2 id="c7-7-hinh-dung-vong-doi-hoan-chinh">7. Hình dung vòng đời hoàn chỉnh</h2>
+<p>Từ các chương trước: dữ liệu đi vào API; hệ thống lưu vết; mô hình ML dự báo; SLI/P95 cho biết dịch vụ có đáp ứng; kiểm tra quyền xác nhận an toàn; Release Gate mới quyết định tiến lên, giữ nguyên hay quay lui.</p>
+<p><strong>Ví dụ vui:</strong> Một ứng dụng hẹn hò dự báo lời nhắn “Tối nay mình bận” có nghĩa là “thật sự bận” với Accuracy 99% nhưng mất 20 giây mới trả lời. Dù mô hình có hay đến mấy, có lẽ người dùng đã... tự đoán xong. Đây chỉ là phép ví von: ML không thể đọc suy nghĩ hoặc xác định tình cảm của một người từ một tin nhắn.</p>
+<h2 id="c7-8-accuracy-cao-nhung-van-bo-sot-bai-hoc-cuoi-ve-ml">8. Accuracy cao nhưng vẫn bỏ sót: bài học cuối về ML</h2>
+<p>Trong Ví dụ 7.3, có <strong>86 cửa sổ có rủi ro thật</strong> và <strong>814 cửa sổ bình thường</strong>. Tính Accuracy:</p>
+<p><span class="math-display" role="math" aria-label="\mathrm{Accuracy}_{Rule}=\frac{34+800}{900}\approx92.7\%"><img loading="lazy" decoding="async" src="assets/math/1fa655b9e3920d.svg" alt="\mathrm{Accuracy}_{Rule}=\frac{34+800}{900}\approx92.7\%"></span></p>
+<p><span class="math-display" role="math" aria-label="\mathrm{Accuracy}_{RF}=\frac{77+805}{900}=98.0\%"><img loading="lazy" decoding="async" src="assets/math/654a7c14be6b59.svg" alt="\mathrm{Accuracy}_{RF}=\frac{77+805}{900}=98.0\%"></span></p>
+<p>Thử nhìn sâu hơn: <strong>Rule có Accuracy đến 92,7% nhưng Recall chỉ 39,5%</strong> — nghĩa là nó bỏ sót 52 trong 86 cửa sổ rủi ro. Đây là ví dụ thực tế về mặt phương pháp cho thấy Accuracy dễ đánh lừa khi lớp dương hiếm.</p>
+<table>
+<thead>
+<tr>
+<th>Chỉ số bổ sung</th>
+<th style="text-align:right">Rule</th>
+<th style="text-align:right">Random Forest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FNR — bỏ sót trong các rủi ro thật</td>
+<td style="text-align:right"><span class="math-inline" role="math" aria-label="52/86\approx60.5\%"><img loading="lazy" decoding="async" src="assets/math/d186ccd1fa5799.svg" alt="52/86\approx60.5\%"></span></td>
+<td style="text-align:right"><span class="math-inline" role="math" aria-label="9/86\approx10.5\%"><img loading="lazy" decoding="async" src="assets/math/b11097e780428b.svg" alt="9/86\approx10.5\%"></span></td>
+</tr>
+<tr>
+<td>FPR — báo nhầm trong các cửa sổ bình thường</td>
+<td style="text-align:right"><span class="math-inline" role="math" aria-label="14/814\approx1.7\%"><img loading="lazy" decoding="async" src="assets/math/9015b1a23c592b.svg" alt="14/814\approx1.7\%"></span></td>
+<td style="text-align:right"><span class="math-inline" role="math" aria-label="9/814\approx1.1\%"><img loading="lazy" decoding="async" src="assets/math/8ae88436bd8ee4.svg" alt="9/814\approx1.1\%"></span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Vì sao dùng?</strong> Accuracy chỉ đếm đúng/sai chung, còn FNR/FPR làm rõ kiểu lỗi. <strong>Kết quả nói gì?</strong> Random Forest tốt hơn trong tập mô phỏng đã kiểm tra, nhưng vẫn có chín cửa sổ rủi ro bị bỏ sót. <strong>Khi không nên chỉ dùng F1?</strong> Khi ra quyết định triển khai: cần xem quyền truy cập, độ trễ P95, SLI, chi phí xử lý cảnh báo và cơ chế rollback.</p>
+<p><strong>Tình huống vui:</strong> Một ứng dụng dự báo “cuộc họp nào có thể thay bằng email” đúng phần lớn lần, nhưng đôi khi đề nghị hủy nhầm một cuộc họp cực kỳ quan trọng. Chỉ số trung bình tốt không tự động làm quyết định đó an toàn.</p>
+<h2 id="c7-vi-du-trong-van-phong-trien-khai-nhanh-thoi-khong-sao-dau">Ví dụ trong văn phòng: “triển khai nhanh thôi, không sao đâu!”</h2>
+<p>Một phiên bản chatbot hỗ trợ nhân viên có <strong>F1 cảnh báo rủi ro = 0,93</strong>. Người phát triển rất muốn phát hành ngay. Nhưng trong thử nghiệm canary, P95 lên 3 giây, một API cho phép đọc dữ liệu không thuộc quyền và nhiều yêu cầu thất bại. <strong>F1 của ML cao không xóa được lỗi quyền và chất lượng dịch vụ thấp.</strong></p>
+<p>Hãy xem như đi thi lái xe: một người trả lời đúng 93% câu hỏi lý thuyết nhưng vẫn vượt đèn đỏ trong bài thực hành thì không thể chỉ nhìn điểm lý thuyết rồi kết luận lái an toàn. Đây là ví dụ so sánh cách ra quyết định, không phải quy trình cấp phép.</p>
+<p><strong>Bài học:</strong> đánh giá ML bằng Precision/Recall/F1; đánh giá dịch vụ bằng SLI/P95; đánh giá an toàn bằng kiểm tra quyền và chính sách. Quyết định phát hành phải kết hợp các điều kiện đã thống nhất.</p>
+<h2 id="c7-ghi-nho-chuong-7">Ghi nhớ Chương 7</h2>
+<p><strong>F1 cao không bảo đảm API nhanh; P95 thấp không bảo đảm dự báo đúng; token hợp lệ không có nghĩa được đọc mọi dữ liệu.</strong> Muốn triển khai an toàn phải kiểm tra đồng thời mô hình, dịch vụ, quyền và khả năng quay lui.</p>
+</article><div class="endnav" data-endnav="c7"></div></div></section>
+<section class="page" id="page-ml" data-page="ml" tabindex="-1" aria-label="Sổ tay Machine Learning: hiểu bản chất, nhớ công thức, đọc đúng kết quả"><div class="reading"><article class="prose"><h1>Sổ tay Machine Learning: hiểu bản chất, nhớ công thức, đọc đúng kết quả</h1><details class="toc"><summary>Mục lục nội dung</summary><div class="toc-links"><a class="toc-link h2" href="#ml/ml-cach-tra-cuu-trong-vai-phut">Cách tra cứu trong vài phút</a><a class="toc-link h2" href="#ml/ml-a-bon-o-nen-tang-confusion-matrix">A. Bốn ô nền tảng: Confusion Matrix</a><a class="toc-link h3" href="#ml/ml-truyen-bon-o-ai-da-an-mat-chiec-banh">Truyện bốn ô: “Ai đã ăn mất chiếc bánh?”</a><a class="toc-link h2" href="#ml/ml-b-sau-chi-so-phan-loai-quan-trong-nhat">B. Sáu chỉ số phân loại quan trọng nhất</a><a class="toc-link h3" href="#ml/ml-1-accuracy-ty-le-du-doan-dung-chung">1. Accuracy — Tỷ lệ dự đoán đúng chung</a><a class="toc-link h3" href="#ml/ml-2-precision-do-chinh-xac-cua-cac-canh-bao">2. Precision — Độ chính xác của các cảnh báo</a><a class="toc-link h3" href="#ml/ml-3-recall-sensitivity-tpr-ty-le-phat-hien-su-co-that">3. Recall / Sensitivity / TPR — Tỷ lệ phát hiện sự cố thật</a><a class="toc-link h3" href="#ml/ml-4-f1-score-can-bang-precision-va-recall">4. F1-score — Cân bằng Precision và Recall</a><a class="toc-link h3" href="#ml/ml-5-specificity-tnr-nhan-dung-nguoi-binh-thuong">5. Specificity / TNR — Nhận đúng người bình thường</a><a class="toc-link h3" href="#ml/ml-6-balanced-accuracy-quan-tam-ca-hai-lop">6. Balanced Accuracy — Quan tâm cả hai lớp</a><a class="toc-link h2" href="#ml/ml-c-nhung-ty-le-de-nham-khi-doc-canh-bao">C. Những tỷ lệ dễ nhầm khi đọc cảnh báo</a><a class="toc-link h3" href="#ml/ml-fpr-false-positive-rate">FPR — False Positive Rate</a><a class="toc-link h3" href="#ml/ml-fnr-false-negative-rate">FNR — False Negative Rate</a><a class="toc-link h3" href="#ml/ml-npv-negative-predictive-value">NPV — Negative Predictive Value</a><a class="toc-link h3" href="#ml/ml-fdr-false-discovery-rate">FDR — False Discovery Rate</a><a class="toc-link h3" href="#ml/ml-for-false-omission-rate">FOR — False Omission Rate</a><a class="toc-link h3" href="#ml/ml-cung-mot-so-fp-tai-sao-fpr-va-fdr-khac-nhau">Cùng một số FP, tại sao FPR và FDR khác nhau?</a><a class="toc-link h2" href="#ml/ml-d-khi-hai-lop-co-tan-suat-rat-khac-nhau">D. Khi hai lớp có tần suất rất khác nhau</a><a class="toc-link h3" href="#ml/ml-vi-du-dinh-luong-cung-accuracy-khac-rui-ro">Ví dụ định lượng: cùng Accuracy, khác rủi ro</a><a class="toc-link h2" href="#ml/ml-e-f-beta-mcc-va-thuoc-do-mo-rong">E. F-beta, MCC và thước đo mở rộng</a><a class="toc-link h3" href="#ml/ml-f-beta-chon-muc-quan-trong-cua-recall">F-beta: chọn mức quan trọng của Recall</a><a class="toc-link h3" href="#ml/ml-mcc-matthews-correlation-coefficient">MCC — Matthews Correlation Coefficient</a><a class="toc-link h3" href="#ml/ml-cohen-s-kappa-so-voi-muc-dong-thuan-tinh-co">Cohen's Kappa — So với mức đồng thuận tình cờ</a><a class="toc-link h3" href="#ml/ml-macro-micro-va-weighted-average">Macro, Micro và Weighted Average</a><a class="toc-link h2" href="#ml/ml-f-roc-auc-va-pr-auc-danh-gia-qua-nhieu-nguong">F. ROC-AUC và PR-AUC: đánh giá qua nhiều ngưỡng</a><a class="toc-link h2" href="#ml/ml-g-danh-gia-xac-suat-calibration-brier-log-loss">G. Đánh giá xác suất: Calibration, Brier, Log Loss</a><a class="toc-link h3" href="#ml/ml-mot-vi-du-brier-tinh-bang-tay-f1-bang-nhau-xac-suat-khong-bang-nh">Một ví dụ Brier tính bằng tay: F1 bằng nhau, xác suất không bằng nhau</a><a class="toc-link h2" href="#ml/ml-h-danh-gia-hoi-quy-du-bao-con-so">H. Đánh giá hồi quy: dự báo con số</a><a class="toc-link h3" href="#ml/ml-mae-mean-absolute-error">MAE — Mean Absolute Error</a><a class="toc-link h3" href="#ml/ml-mse-mean-squared-error">MSE — Mean Squared Error</a><a class="toc-link h3" href="#ml/ml-rmse-root-mean-squared-error">RMSE — Root Mean Squared Error</a><a class="toc-link h3" href="#ml/ml-bias-mean-error-sai-lech-co-huong">Bias / Mean Error — Sai lệch có hướng</a><a class="toc-link h3" href="#ml/ml-r-coefficient-of-determination">R² — Coefficient of Determination</a><a class="toc-link h3" href="#ml/ml-mape-mean-absolute-percentage-error">MAPE — Mean Absolute Percentage Error</a><a class="toc-link h3" href="#ml/ml-wape-weighted-absolute-percentage-error">WAPE — Weighted Absolute Percentage Error</a><a class="toc-link h3" href="#ml/ml-smape-va-mase">sMAPE và MASE</a><a class="toc-link h3" href="#ml/ml-cung-mae-muc-rui-ro-khac-nhau">Cùng MAE, mức rủi ro khác nhau</a><a class="toc-link h3" href="#ml/ml-bang-so-sanh-ba-thuoc-do-bang-cung-mot-chuyen">Bảng so sánh ba thước đo bằng cùng một chuyện</a><a class="toc-link h2" href="#ml/ml-i-danh-gia-du-bao-chuoi-thoi-gian">I. Đánh giá dự báo chuỗi thời gian</a><a class="toc-link h2" href="#ml/ml-j-phan-cum-va-phat-hien-bat-thuong">J. Phân cụm và phát hiện bất thường</a><a class="toc-link h3" href="#ml/ml-nhac-nhanh-chi-so-phan-cum-khong-thay-duoc-nhan-that">Nhắc nhanh: chỉ số phân cụm không thay được nhãn thật</a><a class="toc-link h2" href="#ml/ml-bang-tra-khi-nao-khong-dung-mot-minh">Bảng tra “khi nào KHÔNG dùng một mình?”</a><a class="toc-link h2" href="#ml/ml-k-metric-ml-va-metric-he-thong-hai-bang-diem-khac-nhau">K. Metric ML và metric hệ thống: hai bảng điểm khác nhau</a><a class="toc-link h2" href="#ml/ml-l-muoi-tinh-huong-de-nho-lau">L. Mười tình huống để nhớ lâu</a><a class="toc-link h3" href="#ml/ml-ba-tinh-huong-tinh-nham">Ba tình huống tính nhẩm</a><a class="toc-link h2" href="#ml/ml-mo-nhanh-nam-tinh-huong-co-loi-giai">Mở nhanh: năm tình huống có lời giải</a><a class="toc-link h2" href="#ml/ml-m-nhung-bay-can-nho-truoc-khi-bao-cao-mot-ket-qua">M. Những bẫy cần nhớ trước khi báo cáo một kết quả</a><a class="toc-link h2" href="#ml/ml-ket-luan-nam-cau-hoi-de-tu-giai-thich-moi-ket-qua-ml">Kết luận: năm câu hỏi để tự giải thích mọi kết quả ML</a></div></details>
+<p>Trang này là <strong>bảng tra cứu chung</strong> cho cả bảy chương. Các chỉ số được nhóm theo mục tiêu: phân loại, hồi quy, dự báo xác suất, phân cụm, đánh giá thời gian và quyết định vận hành. Không cần thuộc tất cả ngay. Hãy bắt đầu bằng <strong>TP/TN/FP/FN, Accuracy, Precision, Recall, F1 và MAE</strong>; khi cần, mở rộng sang các chỉ số còn lại.</p>
+<blockquote>
+<p><strong>Câu hỏi đầu tiên trước mọi công thức:</strong> Mô hình đang dự báo <strong>nhãn</strong>, <strong>con số</strong>, <strong>xác suất</strong>, <strong>nhóm</strong> hay <strong>chuỗi thời gian</strong>? Chọn sai nhóm chỉ số thì kết quả có nhiều chữ số thập phân đến đâu cũng không nói đúng điều cần biết.</p>
+</blockquote>
+<h2 id="ml-cach-tra-cuu-trong-vai-phut">Cách tra cứu trong vài phút</h2>
+<table>
+<thead>
+<tr>
+<th>Bạn đang muốn trả lời...</th>
+<th>Hãy đọc những chỉ số này</th>
+<th>Đừng nhầm với...</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Hệ thống có báo nhầm nhiều không?”</td>
+<td>FP, Precision, FDR, FPR</td>
+<td>FPR <strong>khác</strong> tỷ lệ báo nhầm trong số cảnh báo</td>
+</tr>
+<tr>
+<td>“Có bỏ sót các sự cố thật không?”</td>
+<td>FN, Recall, FNR</td>
+<td>Accuracy cao chưa chắc tìm được sự cố</td>
+</tr>
+<tr>
+<td>“Dự báo một con số lệch bao nhiêu?”</td>
+<td>MAE, RMSE, Bias</td>
+<td>F1 không dùng cho dự báo nhiệt độ liên tục</td>
+</tr>
+<tr>
+<td>“Điểm xác suất có đáng tin không?”</td>
+<td>Brier, Log Loss, Calibration</td>
+<td>F1 không đánh giá mức tự tin của xác suất</td>
+</tr>
+<tr>
+<td>“Xếp hạng nguy cơ tốt trên nhiều ngưỡng không?”</td>
+<td>ROC-AUC, AP, PR curve</td>
+<td>AUC không tự chọn ngưỡng cảnh báo</td>
+</tr>
+<tr>
+<td>“Hệ thống có đáp ứng người dùng không?”</td>
+<td>P95, SLI, Burn Rate</td>
+<td>Đây không phải thước đo dự báo đúng của ML</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cách đọc mỗi ví dụ:</strong> xác định <em>lớp dương hoặc đơn vị</em>, tính <em>tử số/mẫu số</em>, diễn giải bằng lời, rồi xem <em>khi nào chỉ số đó có thể gây hiểu nhầm</em>. Các ví dụ đời sống nhằm hỗ trợ ghi nhớ; nhãn được xác định từ hành vi quan sát được, không suy đoán tính cách hay ý định con người.</p>
+<h2 id="ml-a-bon-o-nen-tang-confusion-matrix">A. Bốn ô nền tảng: Confusion Matrix</h2>
+<p>Quy ước <strong>lớp 1 = có sự cố</strong>, lớp 0 = không có sự cố. Đây là quy ước phải xác định trước mỗi phép tính.</p>
+<table>
+<thead>
+<tr>
+<th>Nhãn thật \ Dự đoán</th>
+<th style="text-align:right">Bình thường (0)</th>
+<th style="text-align:right">Có sự cố (1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bình thường (0)</td>
+<td style="text-align:right"><strong>TN = 60</strong></td>
+<td style="text-align:right"><strong>FP = 10</strong></td>
+</tr>
+<tr>
+<td>Có sự cố (1)</td>
+<td style="text-align:right"><strong>FN = 6</strong></td>
+<td style="text-align:right"><strong>TP = 24</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>TP — True Positive:</strong> 24 sự cố được báo đúng. <strong>TN — True Negative:</strong> 60 trường hợp bình thường được nhận đúng. <strong>FP — False Positive:</strong> 10 cảnh báo nhầm. <strong>FN — False Negative:</strong> 6 trường hợp bị bỏ sót.</p>
+<p><strong>Mẹo nhớ không cần học vẹt:</strong> Chữ <strong>T/F</strong> hỏi <em>dự đoán đúng hay sai?</em>; chữ <strong>P/N</strong> hỏi <em>mô hình dự báo có/không?</em>. Vì vậy <strong>FP</strong> là mô hình nói “có” nhưng thực tế “không”; <strong>FN</strong> là mô hình nói “không” nhưng thực tế “có”.</p>
+<p><img alt="Ma trận nhầm lẫn minh họa bằng 100 phiên" src="assets/figures/confusion_matrix.svg"/></p>
+<h3 id="ml-truyen-bon-o-ai-da-an-mat-chiec-banh">Truyện bốn ô: “Ai đã ăn mất chiếc bánh?”</h3>
+<p>Hãy tưởng tượng sinh viên thiết kế <strong>camera phát hiện bánh trong tủ lạnh biến mất</strong> ở một ký túc xá. Hệ thống chỉ cần trả lời <strong>“có mất bánh” (1)</strong> hoặc <strong>“không mất bánh” (0)</strong>. Để biết nó nói đúng hay không, phải xem lại ảnh/tình huống thật. Đây là câu chuyện vui giả định, không phải dữ liệu thực nghiệm.</p>
+<p><img alt="Bốn tình huống phát hiện bánh biến mất: TP, FP, FN, TN" src="assets/figures/bon-o-banh-bien-mat.svg"/></p>
+<div aria-label="Bốn ô của ma trận nhầm lẫn trong tình huống bánh biến mất" class="story-grid">
+<div class="story-card"><span class="story-key">TP · Báo đúng</span><p><strong>“Bánh biến mất thật!”</strong> Camera báo mất bánh. Bạn kiểm tra: chiếc bánh đã không còn. Chuông reo có ích.</p></div>
+<div class="story-card"><span class="story-key">FP · Báo oan</span><p><strong>“Bánh chỉ nấp sau hộp sữa.”</strong> Camera hét “mất bánh!”, cả phòng chạy tới, hóa ra bánh còn nguyên. Báo nhầm khiến mọi người mất công.</p></div>
+<div class="story-card"><span class="story-key">FN · Bỏ sót</span><p><strong>“Bánh mất, camera vẫn im.”</strong> Đây mới là nỗi buồn của chủ bánh: hệ thống không hề phát cảnh báo khi sự cố đã xảy ra.</p></div>
+<div class="story-card"><span class="story-key">TN · Bình yên</span><p><strong>“Bánh vẫn ở đó, không ai bị gọi dậy.”</strong> Camera không báo động; thực tế cũng không có mất bánh.</p></div>
+</div>
+<p><strong>Hỏi nhanh:</strong> Thay “mất bánh” bằng “gian lận ngân hàng”, “máy quá nhiệt” hoặc “email spam”, các chữ TP/FP/FN/TN có đổi cách tính không? <strong>Không.</strong> Chỉ đổi ý nghĩa <strong>lớp dương (1)</strong> và hậu quả của cảnh báo nhầm/bỏ sót.</p>
+<p><strong>Bẫy thường gặp:</strong> Trong từ “False Positive”, chữ <em>Positive</em> không có nghĩa “tình huống thật sự tích cực” hoặc “dương tính tốt”. Nó chỉ nói rằng <strong>hệ thống đã dự đoán lớp dương</strong>. Chữ <em>False</em> mới cho biết dự đoán đó sai.</p>
+<h4>Một ma trận, bốn câu hỏi để nhớ lâu</h4>
+<ul>
+<li><strong>TP/TN:</strong> Hệ thống nói đúng ở lớp dương và lớp âm bao nhiêu lần?</li>
+<li><strong>FP:</strong> Trong bao nhiêu trường hợp hệ thống làm ầm lên <strong>khi không có chuyện gì</strong>?</li>
+<li><strong>FN:</strong> Bao nhiêu lần <strong>có chuyện thật</strong> nhưng hệ thống không báo?</li>
+<li><strong>Đổi lớp dương:</strong> Nếu tự nhiên chuyển nhãn 1 từ “có sự cố” sang “bình thường”, các ô sẽ đổi vai trò. Vì vậy <strong>luôn ghi định nghĩa nhãn 1 trước khi tính</strong>.</li>
+</ul>
+<blockquote>
+<p><strong>Nhớ bằng một câu:</strong> <em>TP: có chuyện và có báo; FP: không chuyện mà có báo; FN: có chuyện mà không báo; TN: không chuyện, không báo.</em></p>
+</blockquote>
+<h2 id="ml-b-sau-chi-so-phan-loai-quan-trong-nhat">B. Sáu chỉ số phân loại quan trọng nhất</h2>
+<h3 id="ml-1-accuracy-ty-le-du-doan-dung-chung">1. Accuracy — Tỷ lệ dự đoán đúng chung</h3>
+<p><span class="math-display" role="math" aria-label="\mathrm{Accuracy}=\frac{TP+TN}{TP+TN+FP+FN}"><img loading="lazy" decoding="async" src="assets/math/e9a52acd9fc664.svg" alt="\mathrm{Accuracy}=\frac{TP+TN}{TP+TN+FP+FN}"></span></p>
+<p>Ví dụ trên: <span class="math-inline" role="math" aria-label="84/100=84\%"><img loading="lazy" decoding="async" src="assets/math/85891e5cef476f.svg" alt="84/100=84\%"></span>. <strong>Vì sao dùng?</strong> Để biết tỷ lệ đúng chung khi cả hai lớp đều cần được tính. <strong>Kết quả nói gì?</strong> Trong 100 phiên, 84 phiên được nhận đúng. <strong>Khi không nên dùng riêng?</strong> Khi sự cố hiếm hoặc chi phí sai lệch giữa các lớp lớn: Accuracy có thể cao ngay cả khi bỏ sót hết sự cố.</p>
+<h4>Chuyện Accuracy: “Máy dự báo gian lận đạt 99% — nhưng không bắt được ai!”</h4>
+<p>Một cửa hàng thanh toán trực tuyến xử lý <strong>1.000 đơn</strong>, chỉ <strong>10 đơn gian lận</strong>. Người quản lý nhận báo cáo “Accuracy <strong>99%</strong>” và định thưởng cho mô hình. Nhưng khi mở ma trận nhầm lẫn, hệ thống hóa ra chỉ nói <strong>“hợp lệ” với tất cả 1.000 đơn</strong>: TN=990, FN=10, TP=0, FP=0. Không ai bị báo oan, nhưng <strong>cả 10 giao dịch gian lận đều lọt</strong>.</p>
+<p><strong>Vì sao dùng Accuracy?</strong> Nó hợp với tình huống muốn đo đúng/sai chung. <strong>Kết quả 99% thực sự nói gì?</strong> 990/1.000 dự đoán đúng, phần lớn nhờ lớp hợp lệ rất đông. <strong>Khi không nên dùng một mình?</strong> Khi lớp cần tìm hiếm hoặc giá của FN lớn. Lúc ấy hãy hỏi Recall, số FN và chi phí mất mát trước khi nhìn Accuracy.</p>
+<details class="story"><summary>Chuyện vui: bảng thành tích của “thầy bói dự báo trời không mưa”</summary><p>Cả tháng trời chỉ có một ngày mưa. Một người luôn nói “hôm nay không mưa” có thể đúng phần lớn ngày; nhưng đúng hôm bạn phơi chăn, người đó lại đoán sai. Accuracy giúp chấm cả tháng, còn người phơi chăn cần biết <strong>ngày mưa có bị bỏ sót không</strong>.</p></details>
+<h3 id="ml-2-precision-do-chinh-xac-cua-cac-canh-bao">2. Precision — Độ chính xác của các cảnh báo</h3>
+<p><span class="math-display" role="math" aria-label="\mathrm{Precision}=\frac{TP}{TP+FP}"><img loading="lazy" decoding="async" src="assets/math/f55738d5e32633.svg" alt="\mathrm{Precision}=\frac{TP}{TP+FP}"></span></p>
+<p>Ví dụ: <span class="math-inline" role="math" aria-label="24/34\approx70.6\%"><img loading="lazy" decoding="async" src="assets/math/e5ac7bf318bb71.svg" alt="24/34\approx70.6\%"></span>. <strong>Vì sao dùng?</strong> Để biết những cảnh báo đã phát có đáng tin không. <strong>Kết quả nói gì?</strong> Cứ 34 lần báo sự cố thì 24 lần là đúng, 10 lần báo nhầm. <strong>Khi không nên dùng riêng?</strong> Nếu mô hình hiếm khi phát cảnh báo, Precision có thể đẹp dù bỏ sót gần hết sự cố: phải xem Recall và số FN.</p>
+<h4>Chuyện Precision: “Trợ lý cảnh báo khẩn — càng ít báo càng oai?”</h4>
+<p>Giả sử trong 100 ca trực có <strong>30 ca cần kiểm tra</strong> và 70 ca bình thường. Hệ thống A chỉ báo <strong>một ca</strong>, và may mắn báo đúng: TP=1, FP=0, FN=29. Khi đó <strong>Precision = 100%</strong> nhưng <strong>Recall ≈ 3,3%</strong>. Một bảng quảng cáo “không báo nhầm lần nào” có thể rất hấp dẫn, nhưng 29/30 ca cần chú ý đã bị bỏ qua.</p>
+<p>Ngược lại, hệ thống B báo <strong>cả 100 ca</strong>: TP=30, FP=70, FN=0. Recall = 100%, nhưng Precision = 30%. Hệ thống B khiến người trực phải kiểm tra 70 ca bình thường. Một chỉ số đẹp ở mỗi phía đều có thể che giấu điểm yếu nghiêm trọng.</p>
+<table>
+<thead>
+<tr>
+<th>Chiến lược</th>
+<th style="text-align:right">Precision</th>
+<th style="text-align:right">Recall</th>
+<th>Vấn đề thật sự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Báo cực ít, chỉ một ca đúng</td>
+<td style="text-align:right">100%</td>
+<td style="text-align:right">3,3%</td>
+<td>Bỏ sót 29 ca cần kiểm tra</td>
+</tr>
+<tr>
+<td>Báo tất cả 100 ca</td>
+<td style="text-align:right">30%</td>
+<td style="text-align:right">100%</td>
+<td>70 cảnh báo nhầm</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Mẹo:</strong> Precision là chất lượng <strong>của lời mình đã nói ra</strong>; Recall là mức độ <strong>nhớ gọi tên những việc thực sự xảy ra</strong>.</p>
+<h3 id="ml-3-recall-sensitivity-tpr-ty-le-phat-hien-su-co-that">3. Recall / Sensitivity / TPR — Tỷ lệ phát hiện sự cố thật</h3>
+<p><span class="math-display" role="math" aria-label="\mathrm{Recall}=\mathrm{TPR}=\frac{TP}{TP+FN}"><img loading="lazy" decoding="async" src="assets/math/fce87135fcf8ca.svg" alt="\mathrm{Recall}=\mathrm{TPR}=\frac{TP}{TP+FN}"></span></p>
+<p>Ví dụ: <span class="math-inline" role="math" aria-label="24/30=80\%"><img loading="lazy" decoding="async" src="assets/math/fe32594d256503.svg" alt="24/30=80\%"></span>. <strong>Vì sao dùng?</strong> Để biết có tìm được phần lớn sự cố thật không. <strong>Kết quả nói gì?</strong> Có 30 sự cố thật, tìm được 24, bỏ sót 6. <strong>Khi không nên dùng riêng?</strong> Nếu báo động sai làm gián đoạn lớn, mô hình cảnh báo gần như tất cả có Recall cao nhưng gây quá nhiều FP; cần xem Precision và quy trình xác minh.</p>
+<h4>Chuyện Recall: máy dò khói và chiếc bánh mì cháy</h4>
+<p>Trong một tòa nhà, điều đáng sợ là <strong>có cháy thật nhưng chuông không kêu</strong> — đó là <strong>FN</strong>. Vì thế ta rất quan tâm Recall của cảnh báo cháy. Tuy nhiên, nếu chuông cứ kêu khi ai đó nướng bánh mì, cả tòa nhà phải sơ tán liên tục: <strong>FP cũng có hậu quả</strong>.</p>
+<ul>
+<li><strong>Recall 90%</strong> có nghĩa tìm được 90% trong <em>những sự kiện cháy thật đã có nhãn kiểm chứng</em>; không có nghĩa 90% mọi lần chuông kêu là đúng.</li>
+<li><strong>Precision 90%</strong> có nghĩa trong <em>những lần chuông báo</em>, 90% là cháy thật; không có nghĩa hệ thống phát hiện được 90% số vụ cháy.</li>
+<li>Trong ứng dụng an toàn, mục tiêu phải dựa trên quy định và đánh giá rủi ro; không suy ra một ngưỡng vận hành chỉ từ câu chuyện này.</li>
+</ul>
+<details class="story"><summary>Ví dụ đời thường: bộ lọc lời mời đi cà phê</summary><p>Ta chỉ gắn nhãn <strong>“đã gửi lời mời có thời gian/địa điểm cụ thể”</strong>, không gắn nhãn “ai có tình cảm với ai”. Bộ lọc báo tất cả câu “để hôm nào” là lời mời sẽ có Recall cao nếu bắt cả lời mời thật, nhưng Precision thấp vì nhiều câu chỉ là lịch sự. Một lời hẹn thật bị bỏ sót là FN theo <em>quy ước nhãn hành vi</em>, không chứng minh được cảm xúc của bất kỳ người nào.</p></details>
+<h3 id="ml-4-f1-score-can-bang-precision-va-recall">4. F1-score — Cân bằng Precision và Recall</h3>
+<p><span class="math-display" role="math" aria-label="\mathrm{F1}=\frac{2PR}{P+R}=\frac{2TP}{2TP+FP+FN}"><img loading="lazy" decoding="async" src="assets/math/cce0ccce456328.svg" alt="\mathrm{F1}=\frac{2PR}{P+R}=\frac{2TP}{2TP+FP+FN}"></span></p>
+<p>Với <span class="math-inline" role="math" aria-label="P"><img loading="lazy" decoding="async" src="assets/math/ea424d38af72dd.svg" alt="P"></span> là Precision và <span class="math-inline" role="math" aria-label="R"><img loading="lazy" decoding="async" src="assets/math/8d784dbff490cf.svg" alt="R"></span> là Recall: <span class="math-inline" role="math" aria-label="F1=48/64=75\%"><img loading="lazy" decoding="async" src="assets/math/10301a1be30d08.svg" alt="F1=48/64=75\%"></span>. <strong>Vì sao dùng?</strong> Khi cần một chỉ số tóm tắt đồng thời Precision và Recall. <strong>Kết quả nói gì?</strong> Đây là trung bình điều hòa, không phải tỷ lệ dự báo đúng chung. <strong>Khi không nên dùng riêng?</strong> F1 <strong>không tính trực tiếp TN</strong>, không phản ánh xác suất, chi phí FP/FN hay các mục tiêu độ trễ; vì vậy vẫn cần xem Confusion Matrix.</p>
+<h4>Chuyện F1: hai bộ cảnh báo có “điểm tổng kết” bằng nhau</h4>
+<p>Cùng một tập <strong>140 phiên</strong>, trong đó <strong>40 phiên lỗi thật</strong>, 100 phiên bình thường. Hai bộ cảnh báo có kết quả:</p>
+<table>
+<thead>
+<tr>
+<th>Bộ cảnh báo</th>
+<th style="text-align:right">TP</th>
+<th style="text-align:right">FP</th>
+<th style="text-align:right">FN</th>
+<th style="text-align:right">TN</th>
+<th style="text-align:right">Precision</th>
+<th style="text-align:right">Recall</th>
+<th style="text-align:right">F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A: ít báo oan</strong></td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">95</td>
+<td style="text-align:right">80%</td>
+<td style="text-align:right">50%</td>
+<td style="text-align:right">61,5%</td>
+</tr>
+<tr>
+<td><strong>B: tìm nhiều lỗi hơn</strong></td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">68</td>
+<td style="text-align:right">50%</td>
+<td style="text-align:right">80%</td>
+<td style="text-align:right">61,5%</td>
+</tr>
+</tbody>
+</table>
+<p>Hai bộ có <strong>cùng F1 ≈ 61,5%</strong>. Nhưng nếu một lỗi bị bỏ sót khiến dây chuyền dừng, B phát hiện được thêm 12 lỗi. Ngược lại, nếu mỗi cảnh báo nhầm dẫn tới ngừng máy để kiểm tra, A chỉ tạo 5 cảnh báo nhầm thay vì 32.</p>
+<p><strong>Vì sao F1 bằng nhau?</strong> Trung bình điều hòa của (80%, 50%) bằng của (50%, 80%). <strong>Không nên kết luận hai hệ thống tương đương về vận hành</strong> chỉ vì có chung F1. Hãy mở ma trận nhầm lẫn và hỏi cái giá của FP và FN.</p>
+<p><strong>Câu ghi nhớ:</strong> <em>F1 là một câu tóm tắt, không phải toàn bộ câu chuyện.</em></p>
+<h3 id="ml-5-specificity-tnr-nhan-dung-nguoi-binh-thuong">5. Specificity / TNR — Nhận đúng người bình thường</h3>
+<p><span class="math-display" role="math" aria-label="\mathrm{Specificity}=\mathrm{TNR}=\frac{TN}{TN+FP}"><img loading="lazy" decoding="async" src="assets/math/e2e50bb423b8ce.svg" alt="\mathrm{Specificity}=\mathrm{TNR}=\frac{TN}{TN+FP}"></span></p>
+<p>Ví dụ: <span class="math-inline" role="math" aria-label="60/70\approx85.7\%"><img loading="lazy" decoding="async" src="assets/math/d216b3d5647cf5.svg" alt="60/70\approx85.7\%"></span>. <strong>Vì sao dùng?</strong> Để xem hệ thống có nhận đúng các trường hợp <em>không có sự cố</em> không. <strong>Kết quả nói gì?</strong> Trong 70 trường hợp bình thường, hệ thống nhận đúng 60. <strong>Khi không nên dùng riêng?</strong> Specificity cao không bảo đảm phát hiện được các trường hợp có sự cố; phải đọc cùng Recall.</p>
+<h4>Chuyện Specificity: bảo vệ cửa ra vào đừng làm khó người vô tội</h4>
+<p>Giả sử có <strong>10.000 lượt vào cửa hợp lệ</strong> trong một tháng. Một hệ thống có <strong>FPR = 1%</strong> đối với nhóm hợp lệ vẫn có thể chặn nhầm khoảng <strong>100 lượt</strong>, khiến nhân viên phải giải trình và đội bảo vệ tốn công xác minh. Khi ấy <strong>Specificity = 99%</strong> nghe rất cao, nhưng số FP tuyệt đối vẫn đáng quan tâm.</p>
+<p>Hãy nhớ: Specificity tính trong <strong>người/sự kiện âm thật</strong>. Nó không nói hệ thống phát hiện được bao nhiêu vụ xâm nhập thật. Một hệ thống luôn cho qua tất cả có thể đạt Specificity 100% nhưng Recall của xâm nhập bằng 0%.</p>
+<h3 id="ml-6-balanced-accuracy-quan-tam-ca-hai-lop">6. Balanced Accuracy — Quan tâm cả hai lớp</h3>
+<p><span class="math-display" role="math" aria-label="\mathrm{Balanced\ Accuracy}=\frac{\mathrm{Recall}+\mathrm{Specificity}}{2}"><img loading="lazy" decoding="async" src="assets/math/54b8bd209bee4e.svg" alt="\mathrm{Balanced\ Accuracy}=\frac{\mathrm{Recall}+\mathrm{Specificity}}{2}"></span></p>
+<p>Ví dụ: <span class="math-inline" role="math" aria-label="(0.8+0.85714)/2\approx82.86\%"><img loading="lazy" decoding="async" src="assets/math/b02b4816ebb69e.svg" alt="(0.8+0.85714)/2\approx82.86\%"></span>. <strong>Vì sao dùng?</strong> Để cho hai lớp trọng số ngang nhau khi tóm tắt Recall và Specificity. <strong>Kết quả nói gì?</strong> Mức trung bình phát hiện đúng của hai lớp xấp xỉ 82,86%. <strong>Khi không nên dùng riêng?</strong> Nếu chi phí bỏ sót lớp dương cao hơn rất nhiều, việc cho hai lớp trọng số bằng nhau không phản ánh đầy đủ mục tiêu nghiệp vụ.</p>
+<h2 id="ml-c-nhung-ty-le-de-nham-khi-doc-canh-bao">C. Những tỷ lệ dễ nhầm khi đọc cảnh báo</h2>
+<h3 id="ml-fpr-false-positive-rate">FPR — False Positive Rate</h3>
+<p><span class="math-display" role="math" aria-label="\mathrm{FPR}=\frac{FP}{FP+TN}=1-\mathrm{Specificity}"><img loading="lazy" decoding="async" src="assets/math/e4bc06a7294e81.svg" alt="\mathrm{FPR}=\frac{FP}{FP+TN}=1-\mathrm{Specificity}"></span></p>
+<p>Ví dụ: <span class="math-inline" role="math" aria-label="10/70\approx14.3\%"><img loading="lazy" decoding="async" src="assets/math/3669787e11d355.svg" alt="10/70\approx14.3\%"></span>. <strong>Mẫu số là tổng trường hợp bình thường thật</strong>, chứ không phải tổng số cảnh báo. FPR <strong>khác</strong> <span class="math-inline" role="math" aria-label="1-\mathrm{Precision}"><img loading="lazy" decoding="async" src="assets/math/4b4b2f9668d05c.svg" alt="1-\mathrm{Precision}"></span>.</p>
+<h4>FPR không phải “bao nhiêu phần trăm cảnh báo là sai”</h4>
+<p>Có <strong>1.000 lượt giao dịch</strong>, gồm <strong>10 gian lận thật</strong> và <strong>990 hợp lệ</strong>. Hệ thống phát hiện <strong>9 gian lận</strong> (TP=9, FN=1), nhưng báo nhầm <strong>50 giao dịch hợp lệ</strong> (FP=50, TN=940).</p>
+<ul>
+<li><strong>FPR</strong> <span class="math-inline" role="math" aria-label="=50/990\approx5,05\%"><img loading="lazy" decoding="async" src="assets/math/883869a83c9c51.svg" alt="=50/990\approx5,05\%"></span>: khoảng 5% các giao dịch <strong>hợp lệ thật</strong> bị báo nhầm.</li>
+<li><strong>FDR</strong> <span class="math-inline" role="math" aria-label="=50/(9+50)\approx84,75\%"><img loading="lazy" decoding="async" src="assets/math/aea2a0ed707a24.svg" alt="=50/(9+50)\approx84,75\%"></span>: trong những giao dịch <strong>đã bị cảnh báo</strong>, gần 85% là báo nhầm.</li>
+<li><strong>Precision</strong> <span class="math-inline" role="math" aria-label="=9/59\approx15,25\%"><img loading="lazy" decoding="async" src="assets/math/044c9da6e75322.svg" alt="=9/59\approx15,25\%"></span>: trong 59 cảnh báo, chỉ 9 cảnh báo đúng.</li>
+</ul>
+<p>Đây là lý do <strong>một FPR có vẻ nhỏ vẫn có thể dẫn đến nhiều cảnh báo nhầm</strong>, đặc biệt khi gian lận hiếm. Không nên báo cáo “FPR 5% nên cảnh báo đáng tin 95%”. Hai phần trăm đó dùng mẫu số khác nhau.</p>
+<h3 id="ml-fnr-false-negative-rate">FNR — False Negative Rate</h3>
+<p><span class="math-display" role="math" aria-label="\mathrm{FNR}=\frac{FN}{FN+TP}=1-\mathrm{Recall}"><img loading="lazy" decoding="async" src="assets/math/237e104f17587d.svg" alt="\mathrm{FNR}=\frac{FN}{FN+TP}=1-\mathrm{Recall}"></span></p>
+<p>Ví dụ: <span class="math-inline" role="math" aria-label="6/30=20\%"><img loading="lazy" decoding="async" src="assets/math/779095cbdbaf59.svg" alt="6/30=20\%"></span>. Đây là tỷ lệ bỏ sót trên những sự cố có thật.</p>
+<h3 id="ml-npv-negative-predictive-value">NPV — Negative Predictive Value</h3>
+<p><span class="math-display" role="math" aria-label="\mathrm{NPV}=\frac{TN}{TN+FN}"><img loading="lazy" decoding="async" src="assets/math/d237a34cf25a79.svg" alt="\mathrm{NPV}=\frac{TN}{TN+FN}"></span></p>
+<p>Ví dụ: <span class="math-inline" role="math" aria-label="60/66\approx90.9\%"><img loading="lazy" decoding="async" src="assets/math/991710868ed7a4.svg" alt="60/66\approx90.9\%"></span>. Khi hệ thống nói “bình thường”, có bao nhiêu trường hợp thực sự bình thường?</p>
+<h3 id="ml-fdr-false-discovery-rate">FDR — False Discovery Rate</h3>
+<p><span class="math-display" role="math" aria-label="\mathrm{FDR}=\frac{FP}{TP+FP}=1-\mathrm{Precision}"><img loading="lazy" decoding="async" src="assets/math/4123c59f42787b.svg" alt="\mathrm{FDR}=\frac{FP}{TP+FP}=1-\mathrm{Precision}"></span></p>
+<p>Trong ví dụ <span class="math-inline" role="math" aria-label="10/34\approx29.4\%"><img loading="lazy" decoding="async" src="assets/math/61c22b2be458c2.svg" alt="10/34\approx29.4\%"></span> các cảnh báo là cảnh báo nhầm. <strong>FDR không phải FPR</strong>: một bên chia cho <strong>số cảnh báo</strong>, bên kia chia cho <strong>số trường hợp âm thật</strong>.</p>
+<h3 id="ml-for-false-omission-rate">FOR — False Omission Rate</h3>
+<p><span class="math-display" role="math" aria-label="\mathrm{FOR}=\frac{FN}{TN+FN}=1-\mathrm{NPV}"><img loading="lazy" decoding="async" src="assets/math/55daa7ddd16fe5.svg" alt="\mathrm{FOR}=\frac{FN}{TN+FN}=1-\mathrm{NPV}"></span></p>
+<p>Ví dụ <span class="math-inline" role="math" aria-label="6/66\approx9.1\%"><img loading="lazy" decoding="async" src="assets/math/1bb289f2ef866d.svg" alt="6/66\approx9.1\%"></span>: trong những dự báo “bình thường”, bao nhiêu trường hợp thực tế có sự cố?</p>
+<blockquote>
+<p><strong>Bảng nhớ nhanh:</strong> Precision — xét <strong>những gì đã báo</strong>; Recall — xét <strong>những sự cố thật</strong>; Specificity — xét <strong>những trường hợp bình thường thật</strong>; NPV — xét <strong>những gì đã dự báo bình thường</strong>.</p>
+</blockquote>
+<h3 id="ml-cung-mot-so-fp-tai-sao-fpr-va-fdr-khac-nhau">Cùng một số FP, tại sao FPR và FDR khác nhau?</h3>
+<p>Với bảng 100 phiên ban đầu có <span class="math-inline" role="math" aria-label="FP=10"><img loading="lazy" decoding="async" src="assets/math/119696abaa8bfd.svg" alt="FP=10"></span>, <span class="math-inline" role="math" aria-label="TN=60"><img loading="lazy" decoding="async" src="assets/math/07b12ffb209a06.svg" alt="TN=60"></span>, <span class="math-inline" role="math" aria-label="TP=24"><img loading="lazy" decoding="async" src="assets/math/c735fc20012eda.svg" alt="TP=24"></span>: FPR <span class="math-inline" role="math" aria-label="=10/(10+60)=14.3\%"><img loading="lazy" decoding="async" src="assets/math/28d3b3a9def125.svg" alt="=10/(10+60)=14.3\%"></span>, còn FDR <span class="math-inline" role="math" aria-label="=10/(10+24)=29.4\%"><img loading="lazy" decoding="async" src="assets/math/d13eaa4f3ed7c8.svg" alt="=10/(10+24)=29.4\%"></span>.</p>
+<p><strong>Vì sao?</strong> Hai phép tính lấy <strong>mẫu số khác nhau</strong>. FPR hỏi “trong 70 trường hợp <em>bình thường thật</em>, mấy trường hợp bị báo nhầm?”; FDR hỏi “trong 34 lần <em>đã cảnh báo</em>, mấy lần sai?”. Vì vậy không thể dùng FPR thay Precision hoặc FDR khi người vận hành muốn biết bao nhiêu cảnh báo gây mất công kiểm tra.</p>
+<blockquote>
+<p><strong>Chú ý:</strong> Nếu một mẫu số bằng 0, tỷ lệ tương ứng không xác định theo phép chia thông thường. Khi thư viện trả 0 hoặc một giá trị khác theo quy ước, phải ghi chú cách xử lý.</p>
+</blockquote>
+<h2 id="ml-d-khi-hai-lop-co-tan-suat-rat-khac-nhau">D. Khi hai lớp có tần suất rất khác nhau</h2>
+<p><strong>Prevalence (tỷ lệ lớp dương thực tế):</strong></p>
+<p><span class="math-display" role="math" aria-label="\mathrm{Prevalence}=\frac{TP+FN}{TP+TN+FP+FN}"><img loading="lazy" decoding="async" src="assets/math/c7fe20e1acd561.svg" alt="\mathrm{Prevalence}=\frac{TP+FN}{TP+TN+FP+FN}"></span></p>
+<p><strong>Prediction positive rate (tỷ lệ dự báo dương):</strong></p>
+<p><span class="math-display" role="math" aria-label="\mathrm{PPR}=\frac{TP+FP}{TP+TN+FP+FN}"><img loading="lazy" decoding="async" src="assets/math/b3a424cc7f8ec9.svg" alt="\mathrm{PPR}=\frac{TP+FP}{TP+TN+FP+FN}"></span></p>
+<p>Giả sử có <strong>1.000 giao dịch</strong>, trong đó <strong>50 gian lận</strong>. Một mô hình luôn nói “không gian lận” có Accuracy 95% nhưng Recall 0%. Nếu không có một dự báo dương nào, Precision là <strong>không xác định về mặt toán học</strong> vì mẫu số bằng 0; một số thư viện cho phép đặt quy ước trả 0 và cần nói rõ quy ước đó.</p>
+<p><strong>Ví dụ y tế giả định:</strong> Trong 1.000 trường hợp, có 20 trường hợp cần kiểm tra thêm. Mô hình tìm được 18 nhưng báo nhầm 98 người bình thường. Recall <span class="math-inline" role="math" aria-label="18/20=90\%"><img loading="lazy" decoding="async" src="assets/math/1ea3e7fa5bbc3e.svg" alt="18/20=90\%"></span>, nhưng Precision <span class="math-inline" role="math" aria-label="18/116\approx15.5\%"><img loading="lazy" decoding="async" src="assets/math/56fd2e838ad467.svg" alt="18/116\approx15.5\%"></span>. Tỷ lệ tìm được cao không đồng nghĩa hầu hết cảnh báo đều đúng. Đây chỉ là ví dụ số học, không phải hướng dẫn sử dụng mô hình trong chẩn đoán.</p>
+<h3 id="ml-vi-du-dinh-luong-cung-accuracy-khac-rui-ro">Ví dụ định lượng: cùng Accuracy, khác rủi ro</h3>
+<p>Trong một trung tâm dữ liệu có <strong>20 khoảng quá tải</strong> và <strong>80 khoảng bình thường</strong>, hai bộ cảnh báo đều dự báo đúng 90/100 khoảng:</p>
+<table>
+<thead>
+<tr>
+<th>Bộ cảnh báo</th>
+<th style="text-align:right">TP</th>
+<th style="text-align:right">FP</th>
+<th style="text-align:right">FN</th>
+<th style="text-align:right">TN</th>
+<th style="text-align:right">Accuracy</th>
+<th style="text-align:right">Recall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">72</td>
+<td style="text-align:right">90%</td>
+<td style="text-align:right">90%</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">80</td>
+<td style="text-align:right">90%</td>
+<td style="text-align:right">50%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Kết luận dùng được:</strong> A bỏ sót ít hơn nhưng có nhiều cảnh báo nhầm hơn. <strong>Kết luận không nên đưa ra:</strong> “Hai mô hình tốt như nhau vì cùng Accuracy 90%”. Khi chi phí của một lần bỏ sót lớn, Recall và FN có thể quan trọng hơn Accuracy; nếu việc cảnh báo gây hành động không thể đảo ngược, phải cân nhắc thêm Precision và cơ chế xác minh.</p>
+<h2 id="ml-e-f-beta-mcc-va-thuoc-do-mo-rong">E. F-beta, MCC và thước đo mở rộng</h2>
+<h3 id="ml-f-beta-chon-muc-quan-trong-cua-recall">F-beta: chọn mức quan trọng của Recall</h3>
+<p><span class="math-display" role="math" aria-label="F_{\beta}=\frac{(1+\beta^2)PR}{\beta^2P+R}"><img loading="lazy" decoding="async" src="assets/math/99df7343e768f3.svg" alt="F_{\beta}=\frac{(1+\beta^2)PR}{\beta^2P+R}"></span></p>
+<p><span class="math-inline" role="math" aria-label="\beta=1"><img loading="lazy" decoding="async" src="assets/math/94f7c1c5a8fb29.svg" alt="\beta=1"></span> là F1; <span class="math-inline" role="math" aria-label="\beta&gt;1"><img loading="lazy" decoding="async" src="assets/math/2e224c72410090.svg" alt="\beta&gt;1"></span> nhấn mạnh Recall; <span class="math-inline" role="math" aria-label="\beta&lt;1"><img loading="lazy" decoding="async" src="assets/math/8b984b4344a1db.svg" alt="\beta&lt;1"></span> nhấn mạnh Precision. Với ví dụ 100 phiên, <span class="math-inline" role="math" aria-label="F_2=120/154\approx77.9\%"><img loading="lazy" decoding="async" src="assets/math/ce77ff160c91d2.svg" alt="F_2=120/154\approx77.9\%"></span>. Không nên chọn <span class="math-inline" role="math" aria-label="\beta"><img loading="lazy" decoding="async" src="assets/math/07ba8ec82daa20.svg" alt="\beta"></span> để khiến con số đẹp hơn; phải xuất phát từ hậu quả cảnh báo nhầm và bỏ sót.</p>
+<h3 id="ml-mcc-matthews-correlation-coefficient">MCC — Matthews Correlation Coefficient</h3>
+<p><span class="math-display" role="math" aria-label="\mathrm{MCC}=\frac{TP\cdot TN-FP\cdot FN}{\sqrt{(TP+FP)(TP+FN)(TN+FP)(TN+FN)}}"><img loading="lazy" decoding="async" src="assets/math/d83adeb95786fb.svg" alt="\mathrm{MCC}=\frac{TP\cdot TN-FP\cdot FN}{\sqrt{(TP+FP)(TP+FN)(TN+FP)(TN+FN)}}"></span></p>
+<p>MCC xét cả bốn ô; giá trị thường trong <span class="math-inline" role="math" aria-label="[-1,1]"><img loading="lazy" decoding="async" src="assets/math/71434b0da722e9.svg" alt="[-1,1]"></span> khi xác định. Gần 1 thể hiện tương quan tốt; gần 0 là rất yếu; âm cho thấy tương quan ngược. Ví dụ 100 phiên có MCC xấp xỉ 0,636. Cần quy ước rõ khi mẫu số bằng 0.</p>
+<h3 id="ml-cohen-s-kappa-so-voi-muc-dong-thuan-tinh-co">Cohen's Kappa — So với mức đồng thuận tình cờ</h3>
+<p><span class="math-display" role="math" aria-label="\kappa=\frac{p_o-p_e}{1-p_e}"><img loading="lazy" decoding="async" src="assets/math/81c867e52a1cdc.svg" alt="\kappa=\frac{p_o-p_e}{1-p_e}"></span></p>
+<p><span class="math-inline" role="math" aria-label="p_o"><img loading="lazy" decoding="async" src="assets/math/d2646c6f463b8c.svg" alt="p_o"></span> là tỷ lệ đồng thuận quan sát được; <span class="math-inline" role="math" aria-label="p_e"><img loading="lazy" decoding="async" src="assets/math/0a038266262636.svg" alt="p_e"></span> là tỷ lệ đồng thuận kỳ vọng từ phân bố nhãn dự đoán và nhãn thật. Kappa hữu ích trong một số bài toán đánh giá nhãn, nhưng khó giải thích hơn Precision/Recall; không cần ưu tiên học thuộc khi mới bắt đầu.</p>
+<h3 id="ml-macro-micro-va-weighted-average">Macro, Micro và Weighted Average</h3>
+<p>Khi có nhiều lớp (ví dụ bình thường, cảnh báo nhẹ, cảnh báo nghiêm trọng), tính Precision/Recall/F1 riêng cho từng lớp theo cách <strong>one-vs-rest</strong>.</p>
+<ul>
+<li><strong>Macro:</strong> trung bình các lớp với trọng số ngang nhau.</li>
+<li><strong>Weighted:</strong> trung bình có trọng số theo số mẫu thật của từng lớp.</li>
+<li><strong>Micro:</strong> cộng TP/FP/FN giữa các lớp trước rồi mới tính chỉ số.</li>
+</ul>
+<p>Trong phân loại đơn nhãn đa lớp đầy đủ, micro-Precision, micro-Recall, micro-F1 bằng Accuracy. Nhưng điều này <strong>không mặc nhiên đúng</strong> cho mọi bài toán nhiều nhãn hoặc cách chọn tập lớp.</p>
+<h2 id="ml-f-roc-auc-va-pr-auc-danh-gia-qua-nhieu-nguong">F. ROC-AUC và PR-AUC: đánh giá qua nhiều ngưỡng</h2>
+<p><strong>ROC curve</strong> biểu diễn TPR so với FPR khi thay ngưỡng. <strong>ROC-AUC</strong> tóm tắt khả năng xếp hạng trường hợp dương trước âm trên nhiều ngưỡng; với giả định thông thường và không có trường hợp ngoại lệ, AUC 0,5 tương ứng khả năng phân biệt ngẫu nhiên.</p>
+<p><strong>Precision–Recall curve</strong> biểu diễn Precision so với Recall. <strong>Average Precision (AP)</strong> tóm tắt đường PR theo một quy ước tính cụ thể; <strong>AP không luôn bằng diện tích PR-AUC nội suy hình thang</strong>.</p>
+<p>Với sự cố cực hiếm, PR curve/AP thường cho góc nhìn hữu ích về hiệu quả phát cảnh báo. Không nên kết luận mô hình hoạt động tốt chỉ vì ROC-AUC cao nếu Precision ở mức cảnh báo cần dùng vẫn thấp.</p>
+<blockquote>
+<p><strong>Ví dụ thư rác:</strong> Trong 9.900 thư bình thường, chỉ 1% bị báo nhầm tức là <strong>99 thư</strong>. Nếu hệ thống phát hiện đúng 90 thư rác và bỏ sót 10, Precision chỉ <span class="math-inline" role="math" aria-label="90/(90+99)\approx47.6\%"><img loading="lazy" decoding="async" src="assets/math/edf2954de97735.svg" alt="90/(90+99)\approx47.6\%"></span>. <strong>FPR 1% vẫn có thể tạo ra rất nhiều cảnh báo nhầm khi lớp âm quá lớn.</strong></p>
+</blockquote>
+<h2 id="ml-g-danh-gia-xac-suat-calibration-brier-log-loss">G. Đánh giá xác suất: Calibration, Brier, Log Loss</h2>
+<p><strong>Brier Score:</strong></p>
+<p><span class="math-display" role="math" aria-label="\mathrm{Brier}=\frac1n\sum_{i=1}^{n}(p_i-y_i)^2"><img loading="lazy" decoding="async" src="assets/math/9aa7738eb05b40.svg" alt="\mathrm{Brier}=\frac1n\sum_{i=1}^{n}(p_i-y_i)^2"></span></p>
+<p>Trong đó <span class="math-inline" role="math" aria-label="p_i"><img loading="lazy" decoding="async" src="assets/math/11c1895fd469a3.svg" alt="p_i"></span> là xác suất lớp 1 do mô hình ước lượng, <span class="math-inline" role="math" aria-label="y_i\in\{0,1\}"><img loading="lazy" decoding="async" src="assets/math/9e00e1d972fb8f.svg" alt="y_i\in\{0,1\}"></span> là nhãn thật. Giá trị nhỏ tốt hơn trên cùng điều kiện.</p>
+<p><strong>Binary Log Loss:</strong></p>
+<p><span class="math-display" role="math" aria-label="\mathrm{LogLoss}=-\frac1n\sum_{i=1}^{n}\left[y_i\ln(p_i)+(1-y_i)\ln(1-p_i)\right]"><img loading="lazy" decoding="async" src="assets/math/ef1bd12fc0f986.svg" alt="\mathrm{LogLoss}=-\frac1n\sum_{i=1}^{n}\left[y_i\ln(p_i)+(1-y_i)\ln(1-p_i)\right]"></span></p>
+<p>Chỉ số này phạt nặng việc dự báo rất tự tin nhưng sai. Khi tính bằng máy cần tránh <span class="math-inline" role="math" aria-label="\ln0"><img loading="lazy" decoding="async" src="assets/math/f97c163f86d63d.svg" alt="\ln0"></span> thông qua cắt ngưỡng số học phù hợp.</p>
+<p><strong>Calibration:</strong> Nếu mô hình báo xác suất khoảng 0,8 cho 100 trường hợp tương tự, khoảng 80 trường hợp có nhãn 1 hay không? Một mô hình có ROC-AUC tốt vẫn có thể cần hiệu chuẩn xác suất. <strong>ECE (Expected Calibration Error)</strong> là một cách tổng hợp sai lệch hiệu chuẩn theo các nhóm xác suất; nó phụ thuộc cách chia nhóm, không phải kết luận cuối cùng duy nhất.</p>
+<h3 id="ml-mot-vi-du-brier-tinh-bang-tay-f1-bang-nhau-xac-suat-khong-bang-nh">Một ví dụ Brier tính bằng tay: F1 bằng nhau, xác suất không bằng nhau</h3>
+<p>Giữ ngưỡng 0,5 và nhãn thật của bốn trường hợp lần lượt là <strong>1, 0, 1, 0</strong>. Mô hình A dự báo xác suất lớp dương <strong>0,90; 0,80; 0,60; 0,10</strong>, mô hình B dự báo <strong>0,70; 0,51; 0,80; 0,10</strong>. Hai mô hình cho cùng nhãn 1, 1, 1, 0 nên đều có <strong>F1 = 0,80</strong>. Nhưng:</p>
+<p><span class="math-display" role="math" aria-label="\mathrm{Brier}_A=0.205,\qquad \mathrm{Brier}_B\approx0.1000"><img loading="lazy" decoding="async" src="assets/math/e8f0450f7af4ec.svg" alt="\mathrm{Brier}_A=0.205,\qquad \mathrm{Brier}_B\approx0.1000"></span></p>
+<p><strong>Vì sao dùng Brier?</strong> Vì F1 chỉ xét nhãn sau ngưỡng, còn Brier còn quan tâm độ tự tin của dự báo xác suất. <strong>Khi không nên dùng riêng Brier?</strong> Khi cần bảo đảm phát hiện sự cố tại một ngưỡng cụ thể; phải đọc cả Recall, FP, FN và kiểm tra hiệu chuẩn trên dữ liệu đủ lớn. Bốn mẫu chỉ minh họa phép tính, không thể kết luận mô hình B luôn đáng tin hơn.</p>
+<h2 id="ml-h-danh-gia-hoi-quy-du-bao-con-so">H. Đánh giá hồi quy: dự báo con số</h2>
+<p>Cho <span class="math-inline" role="math" aria-label="y_i"><img loading="lazy" decoding="async" src="assets/math/722569af7604ae.svg" alt="y_i"></span> là giá trị thực, <span class="math-inline" role="math" aria-label="\widehat y_i"><img loading="lazy" decoding="async" src="assets/math/5121759b9a31c7.svg" alt="\widehat y_i"></span> là giá trị dự báo và <span class="math-inline" role="math" aria-label="n"><img loading="lazy" decoding="async" src="assets/math/aef36502d67b05.svg" alt="n"></span> là số mẫu.</p>
+<h3 id="ml-mae-mean-absolute-error">MAE — Mean Absolute Error</h3>
+<p><span class="math-display" role="math" aria-label="\mathrm{MAE}=\frac1n\sum_{i=1}^{n}|y_i-\widehat y_i|"><img loading="lazy" decoding="async" src="assets/math/db5580a77286ae.svg" alt="\mathrm{MAE}=\frac1n\sum_{i=1}^{n}|y_i-\widehat y_i|"></span></p>
+<p>Dễ giải thích, giữ nguyên đơn vị của đại lượng: °C, ms, Mbit/s, đồng...</p>
+<h4>Chuyện MAE: ứng dụng hứa “giao trong bao nhiêu phút?”</h4>
+<p>Một ứng dụng dự báo thời gian giao hàng trên <strong>4 đơn</strong>. Sai số tuyệt đối lần lượt là <strong>2, 4, 6, 8 phút</strong>. MAE <span class="math-inline" role="math" aria-label="=(2+4+6+8)/4=5"><img loading="lazy" decoding="async" src="assets/math/c523daad6f200e.svg" alt="=(2+4+6+8)/4=5"></span> phút. Điều ấy có nghĩa: <strong>trung bình mỗi lần dự báo lệch 5 phút về độ lớn</strong>, không có nghĩa đơn nào cũng lệch đúng 5 phút; cũng không nói ứng dụng thường giao sớm hay muộn.</p>
+<p>Nếu 4 sai số có dấu lần lượt là <span class="math-inline" role="math" aria-label="-2,+4,-6,+8"><img loading="lazy" decoding="async" src="assets/math/e296fa6a24e98b.svg" alt="-2,+4,-6,+8"></span> phút, sai số trung bình có dấu chỉ là <span class="math-inline" role="math" aria-label="+1"><img loading="lazy" decoding="async" src="assets/math/205844c3c48c06.svg" alt="+1"></span> phút: con số nhỏ vì hai phía bù trừ. MAE vẫn bằng 5 phút. <strong>MAE không cho biết hướng sai</strong>, muốn biết xu hướng dự báo cao/thấp phải xem thêm Bias (sai số có dấu).</p>
+<details class="story"><summary>Chuyện vui: đồng hồ báo giờ người yêu “sắp đến”</summary><p>“Anh đến trong 5 phút” mà thực tế 20 phút sau mới tới là sai số 15 phút trong một lần. Nhưng chỉ từ một lần không thể ước lượng MAE ổn định. Muốn chấm mô hình phải có nhiều lần dự báo, cùng quy tắc đo và nhãn thực tế được ghi nhận.</p></details>
+<h3 id="ml-mse-mean-squared-error">MSE — Mean Squared Error</h3>
+<p><span class="math-display" role="math" aria-label="\mathrm{MSE}=\frac1n\sum_{i=1}^{n}(y_i-\widehat y_i)^2"><img loading="lazy" decoding="async" src="assets/math/261d3dc0f95b9c.svg" alt="\mathrm{MSE}=\frac1n\sum_{i=1}^{n}(y_i-\widehat y_i)^2"></span></p>
+<p>Phạt mạnh sai số lớn hơn, đơn vị bị bình phương.</p>
+<h3 id="ml-rmse-root-mean-squared-error">RMSE — Root Mean Squared Error</h3>
+<p><span class="math-display" role="math" aria-label="\mathrm{RMSE}=\sqrt{\frac1n\sum_{i=1}^{n}(y_i-\widehat y_i)^2}"><img loading="lazy" decoding="async" src="assets/math/d57ef62127e192.svg" alt="\mathrm{RMSE}=\sqrt{\frac1n\sum_{i=1}^{n}(y_i-\widehat y_i)^2}"></span></p>
+<p>Cùng đơn vị với biến mục tiêu; nhạy với vài sai số lớn.</p>
+<p>Ví dụ tải mạng thực <strong>50, 70, 80</strong> Mbit/s, dự báo <strong>53, 65, 84</strong>: MAE = 4 Mbit/s; MSE <span class="math-inline" role="math" aria-label="=50/3\approx16.67"><img loading="lazy" decoding="async" src="assets/math/a2131c0d0a8a0f.svg" alt="=50/3\approx16.67"></span> (Mbit/s)²; RMSE <span class="math-inline" role="math" aria-label="\approx4.08"><img loading="lazy" decoding="async" src="assets/math/c53c0beaafab38.svg" alt="\approx4.08"></span> Mbit/s.</p>
+<h4>Chuyện RMSE: hai hệ thống cùng MAE nhưng cú sai “đau” khác nhau</h4>
+<p>Hai hệ thống điều khiển nhiệt độ đều có bốn sai số tuyệt đối:</p>
+<ul>
+<li><strong>A:</strong> 4, 4, 4, 4 °C → MAE = 4°C, RMSE = 4°C.</li>
+<li><strong>B:</strong> 0, 0, 0, 16 °C → MAE = 4°C, RMSE = 8°C.</li>
+</ul>
+<p><span class="math-display" role="math" aria-label="\mathrm{RMSE}_B=\sqrt{\frac{0^2+0^2+0^2+16^2}{4}}=8\,^{\circ}\mathrm C"><img loading="lazy" decoding="async" src="assets/math/e8482cde14fc2b.svg" alt="\mathrm{RMSE}_B=\sqrt{\frac{0^2+0^2+0^2+16^2}{4}}=8\,^{\circ}\mathrm C"></span></p>
+<p>Nếu đây là phòng bảo quản nhiệt độ nhạy cảm, một lần sai 16°C có thể đáng ngại hơn bốn lần sai 4°C. <strong>RMSE phạt lỗi lớn mạnh hơn MAE</strong>, nhưng không có nghĩa cứ RMSE thấp nhất là đủ an toàn: phải xem sai số cực đại, thời điểm xuất hiện lỗi và yêu cầu ngành nghề.</p>
+<h3 id="ml-bias-mean-error-sai-lech-co-huong">Bias / Mean Error — Sai lệch có hướng</h3>
+<p><span class="math-display" role="math" aria-label="\mathrm{ME}=\frac1n\sum_{i=1}^{n}(\widehat y_i-y_i)"><img loading="lazy" decoding="async" src="assets/math/a05c188338a902.svg" alt="\mathrm{ME}=\frac1n\sum_{i=1}^{n}(\widehat y_i-y_i)"></span></p>
+<p>Có thể gần 0 dù các sai số dương và âm lớn triệt tiêu nhau. Dùng cùng MAE/RMSE để phát hiện xu hướng dự báo thiếu hoặc dư.</p>
+<h3 id="ml-r-coefficient-of-determination">R² — Coefficient of Determination</h3>
+<p><span class="math-display" role="math" aria-label="R^2=1-\frac{\sum_i(y_i-\widehat y_i)^2}{\sum_i(y_i-\overline y)^2}"><img loading="lazy" decoding="async" src="assets/math/fcbf73d782db50.svg" alt="R^2=1-\frac{\sum_i(y_i-\widehat y_i)^2}{\sum_i(y_i-\overline y)^2}"></span></p>
+<p>So với dự báo bằng trung bình <span class="math-inline" role="math" aria-label="\overline y"><img loading="lazy" decoding="async" src="assets/math/4d4f27b2a84ac8.svg" alt="\overline y"></span> trên tập đánh giá. Có thể âm khi mô hình kém hơn baseline; khi phương sai nhãn bằng 0, cần quy ước xử lý riêng. R² <strong>không phải</strong> phần trăm mẫu dự báo đúng.</p>
+<h3 id="ml-mape-mean-absolute-percentage-error">MAPE — Mean Absolute Percentage Error</h3>
+<p><span class="math-display" role="math" aria-label="\mathrm{MAPE}=\frac{100\%}{n}\sum_{i=1}^{n}\left|\frac{y_i-\widehat y_i}{y_i}\right|"><img loading="lazy" decoding="async" src="assets/math/5201b169113987.svg" alt="\mathrm{MAPE}=\frac{100\%}{n}\sum_{i=1}^{n}\left|\frac{y_i-\widehat y_i}{y_i}\right|"></span></p>
+<p>Dễ đọc dưới dạng %, nhưng không xác định nếu <span class="math-inline" role="math" aria-label="y_i=0"><img loading="lazy" decoding="async" src="assets/math/943f629b2d66e0.svg" alt="y_i=0"></span>, và không phù hợp với một số đại lượng có giá trị gần 0 hoặc thay đổi dấu.</p>
+<h4>Chuyện MAPE: “Sai có 10 đơn vị” mà thành 1.000%!</h4>
+<p>Một cửa hàng dự báo <strong>11 cốc cà phê</strong> nhưng ngày đó chỉ bán được <strong>1 cốc</strong>. Sai lệch tuyệt đối là 10 cốc; phần trăm sai lệch của riêng ngày ấy là <span class="math-inline" role="math" aria-label="10/1\times100\%=1000\%"><img loading="lazy" decoding="async" src="assets/math/c1b5a6a7286ac4.svg" alt="10/1\times100\%=1000\%"></span>. Nếu thực tế <strong>0 cốc</strong>, công thức MAPE thông thường <strong>không tính được</strong> vì phải chia cho 0.</p>
+<p>Đổi sang ví dụ dự báo <strong>1.010 cốc</strong> khi thực tế <strong>1.000 cốc</strong>: cùng sai số 10 cốc nhưng APE chỉ còn 1%. Vì vậy MAPE dễ bị những ngày có giá trị thực tế rất nhỏ chi phối và không phải lựa chọn tốt cho chuỗi nhiều số 0 hoặc gần 0.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Thực tế</th>
+<th style="text-align:right">Dự báo</th>
+<th style="text-align:right">Sai số tuyệt đối</th>
+<th style="text-align:right">APE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1 cốc</td>
+<td style="text-align:right">11 cốc</td>
+<td style="text-align:right">10 cốc</td>
+<td style="text-align:right">1.000%</td>
+</tr>
+<tr>
+<td style="text-align:right">1.000 cốc</td>
+<td style="text-align:right">1.010 cốc</td>
+<td style="text-align:right">10 cốc</td>
+<td style="text-align:right">1%</td>
+</tr>
+<tr>
+<td style="text-align:right">0 cốc</td>
+<td style="text-align:right">10 cốc</td>
+<td style="text-align:right">10 cốc</td>
+<td style="text-align:right"><strong>Không xác định</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Mẹo nhớ:</strong> <em>MAE hỏi “lệch bao nhiêu cốc”; MAPE hỏi “lệch bao nhiêu so với số cốc thực tế”; RMSE hỏi “có cú sai rất lớn không?”.</em></p>
+<h3 id="ml-wape-weighted-absolute-percentage-error">WAPE — Weighted Absolute Percentage Error</h3>
+<p><span class="math-display" role="math" aria-label="\mathrm{WAPE}=\frac{\sum_i|y_i-\widehat y_i|}{\sum_i|y_i|}\times100\%"><img loading="lazy" decoding="async" src="assets/math/2763feee7c1be1.svg" alt="\mathrm{WAPE}=\frac{\sum_i|y_i-\widehat y_i|}{\sum_i|y_i|}\times100\%"></span></p>
+<p>Cần kiểm tra mẫu số có khác 0; có thể bị ảnh hưởng bởi mức tải của tập đánh giá. Không thay MAE trong mọi tình huống.</p>
+<h3 id="ml-smape-va-mase">sMAPE và MASE</h3>
+<p><strong>sMAPE</strong> thường dùng tỷ lệ <span class="math-inline" role="math" aria-label="2|y-\widehat y|/(|y|+|\widehat y|)"><img loading="lazy" decoding="async" src="assets/math/f5fdfc803dde15.svg" alt="2|y-\widehat y|/(|y|+|\widehat y|)"></span>, nhưng có nhiều quy ước và cần định nghĩa cách xử lý mẫu số 0. <strong>MASE</strong> chia MAE cho sai số của baseline dự báo ngây thơ trên <strong>tập Train</strong>; phù hợp khi so chuỗi thời gian khác thang đo, nhưng phải nêu rõ chu kỳ và baseline.</p>
+<p><strong>Median Absolute Error</strong> dùng trung vị của sai số tuyệt đối, ít bị vài ngoại lệ rất lớn chi phối hơn MAE. <strong>Pinball/Quantile Loss</strong> hữu ích khi dự báo phân vị để chuẩn bị năng lực an toàn, thay vì chỉ dự báo trung bình.</p>
+<h3 id="ml-cung-mae-muc-rui-ro-khac-nhau">Cùng MAE, mức rủi ro khác nhau</h3>
+<p>Hai hệ thống đều có <strong>MAE = 4°C</strong> trên bốn mẫu, nhưng phân bố sai số rất khác:</p>
+<table>
+<thead>
+<tr>
+<th>Mô hình</th>
+<th>Bốn sai số tuyệt đối (°C)</th>
+<th style="text-align:right">MAE</th>
+<th style="text-align:right">Sai số lớn nhất</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>4, 4, 4, 4</td>
+<td style="text-align:right">4°C</td>
+<td style="text-align:right">4°C</td>
+</tr>
+<tr>
+<td>B</td>
+<td>0, 0, 0, 16</td>
+<td style="text-align:right">4°C</td>
+<td style="text-align:right">16°C</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Vì sao dùng MAE?</strong> Để diễn giải sai lệch tuyệt đối trung bình theo đơn vị gốc. <strong>Kết quả nói gì?</strong> Trung bình đều là 4°C. <strong>Khi không nên dùng riêng?</strong> Khi lỗi hiếm nhưng rất lớn có thể nguy hiểm hoặc tốn kém: cần xem RMSE, phân vị sai số, lỗi cực đại và yêu cầu an toàn. Không nên kết luận hai hệ thống có cùng mức rủi ro chỉ vì cùng MAE.</p>
+<h3 id="ml-bang-so-sanh-ba-thuoc-do-bang-cung-mot-chuyen">Bảng so sánh ba thước đo bằng cùng một chuyện</h3>
+<table>
+<thead>
+<tr>
+<th>Câu hỏi của người quản lý</th>
+<th>Thước đo gợi ý</th>
+<th>Không được hiểu nhầm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trung bình một chuyến giao hàng dự báo lệch mấy phút?</td>
+<td><strong>MAE</strong></td>
+<td>Không nói riêng các lần lệch cực lớn</td>
+</tr>
+<tr>
+<td>Một vài chuyến trễ cực lớn có bị phạt mạnh không?</td>
+<td><strong>RMSE</strong></td>
+<td>Không phải sai số của một lần điển hình</td>
+</tr>
+<tr>
+<td>Lệch bao nhiêu % so với thời gian thực tế?</td>
+<td><strong>MAPE</strong>, chỉ nếu mẫu số phù hợp</td>
+<td>Không dùng máy móc khi thời gian thực tế bằng 0/gần 0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cùng kết quả số học chưa chắc cùng quyết định:</strong> Dự báo nhiệt độ cho tủ đông có thể ưu tiên phát hiện lỗi cực đoan; dự báo lượng bán hàng có thể dùng MAE để lập kế hoạch; dự báo điện năng có mùa vụ có thể cần thêm MASE hoặc WAPE. Chỉ số phải phục vụ <strong>quyết định</strong>, không phải làm đẹp báo cáo.</p>
+<h2 id="ml-i-danh-gia-du-bao-chuoi-thoi-gian">I. Đánh giá dự báo chuỗi thời gian</h2>
+<p>Dự báo tải mạng bước kế tiếp phải chỉ dùng dữ liệu có sẵn <strong>trước bước đó</strong>. Các đặc trưng <code>lag_1</code>, <code>lag_2</code> là giá trị đã quan sát ở các bước trước; không được đưa giá trị tương lai vào Feature. Nên chia Train → Validation → Test theo thời gian nếu mục tiêu là dự báo tương lai.</p>
+<p>So sánh với <strong>Persistence</strong> (lấy giá trị gần nhất) trước khi kết luận mô hình phức tạp có ích. Chỉ số MAE thấp hơn không đồng nghĩa luôn cấp đủ tài nguyên, vì còn chính sách dự phòng, ngưỡng, thời điểm phản ứng và khả năng chịu lỗi.</p>
+<h2 id="ml-j-phan-cum-va-phat-hien-bat-thuong">J. Phân cụm và phát hiện bất thường</h2>
+<p><strong>Inertia (K-means):</strong> tổng bình phương khoảng cách từ điểm tới tâm cụm. Nó thường giảm khi số cụm tăng nên không nên chỉ xem nhỏ hơn là tốt hơn.</p>
+<p><strong>Silhouette Score:</strong> so độ gần của một điểm với cụm của mình và cụm gần nhất khác, giá trị thường trong <span class="math-inline" role="math" aria-label="[-1,1]"><img loading="lazy" decoding="async" src="assets/math/71434b0da722e9.svg" alt="[-1,1]"></span> khi xác định. Gần 1 thường gợi ý phân cụm rõ hơn theo thước đo khoảng cách đã dùng.</p>
+<p><strong>Davies–Bouldin Index:</strong> đánh giá mức độ phân tán nội cụm và tách biệt liên cụm, nhỏ thường tốt hơn theo quy ước chỉ số. Các chỉ số cụm không chứng minh phân cụm có ý nghĩa nghiệp vụ.</p>
+<p>Trong phát hiện bất thường không giám sát, nhãn thật có thể chưa sẵn; khi được kiểm chứng về sau mới tính TP/FP/FN/TN và Precision/Recall/F1. Việc có “điểm bất thường cao” không trực tiếp bằng xác suất gặp sự cố.</p>
+<h3 id="ml-nhac-nhanh-chi-so-phan-cum-khong-thay-duoc-nhan-that">Nhắc nhanh: chỉ số phân cụm không thay được nhãn thật</h3>
+<p>Một cửa hàng có thể nhóm hóa đơn thành ba cụm dựa trên giá trị mua hàng và số lần quay lại. Silhouette cao cho biết các điểm tách biệt tốt <strong>theo đặc trưng/khoảng cách đã chọn</strong>, không chứng minh có một nhóm “khách hàng tốt” hoặc “khách hàng xấu”. Muốn nói đến gian lận, cần định nghĩa sự kiện gian lận, có nhãn đáng tin cậy và đánh giá bằng chỉ số phù hợp.</p>
+<h2 id="ml-bang-tra-khi-nao-khong-dung-mot-minh">Bảng tra “khi nào KHÔNG dùng một mình?”</h2>
+<table>
+<thead>
+<tr>
+<th>Chỉ số</th>
+<th>Khi nào dễ gây hiểu nhầm nếu dùng riêng?</th>
+<th>Chỉ số nên xem kèm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td>Sự cố rất hiếm hoặc hậu quả FP/FN khác nhau</td>
+<td>Confusion Matrix, Recall, Precision</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td>Mô hình rất ít báo động nên bỏ sót nhiều</td>
+<td>Recall, FN, Prevalence</td>
+</tr>
+<tr>
+<td>Recall</td>
+<td>Báo động quá nhiều gây lãng phí hoặc chặn nhầm</td>
+<td>Precision, FP, chi phí</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>Cần đo khả năng nhận đúng lớp âm hoặc chất lượng xác suất</td>
+<td>Specificity, FPR, Calibration</td>
+</tr>
+<tr>
+<td>Specificity / FPR</td>
+<td>Muốn biết tỷ lệ cảnh báo <em>đúng</em> trong số đã phát</td>
+<td>Precision, FDR</td>
+</tr>
+<tr>
+<td>ROC-AUC</td>
+<td>Cần biết hiệu quả tại <strong>một ngưỡng</strong> hoặc lớp dương hiếm</td>
+<td>PR curve/AP, Precision–Recall tại ngưỡng</td>
+</tr>
+<tr>
+<td>Brier / Log Loss</td>
+<td>Cần biết số sự cố bị bỏ sót khi phát cảnh báo</td>
+<td>Recall, FN, F1</td>
+</tr>
+<tr>
+<td>MAE</td>
+<td>Sai số hiếm nhưng cực lớn là vấn đề</td>
+<td>RMSE, sai số cực đại, phân vị</td>
+</tr>
+<tr>
+<td>R²</td>
+<td>Muốn biết sai số thực tế theo °C, ms, Mbit/s</td>
+<td>MAE, RMSE</td>
+</tr>
+<tr>
+<td>Silhouette</td>
+<td>Chưa có chứng cứ rằng cụm có ý nghĩa nghiệp vụ</td>
+<td>Kiểm tra dữ liệu, chuyên gia lĩnh vực</td>
+</tr>
+<tr>
+<td>SLI / P95</td>
+<td>Muốn đánh giá dự báo ML đúng hay sai</td>
+<td>F1, MAE hoặc metric ML thích hợp</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ml-k-metric-ml-va-metric-he-thong-hai-bang-diem-khac-nhau">K. Metric ML và metric hệ thống: hai bảng điểm khác nhau</h2>
+<table>
+<thead>
+<tr>
+<th>Câu hỏi</th>
+<th>Chỉ số phù hợp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Có phát hiện được gian lận không?</td>
+<td>Recall, Precision, F1, FP, FN</td>
+</tr>
+<tr>
+<td>Dự báo nhiệt độ sai bao nhiêu độ?</td>
+<td>MAE, RMSE, Bias</td>
+</tr>
+<tr>
+<td>Xác suất báo 80% có đáng tin không?</td>
+<td>Calibration, Brier, Log Loss</td>
+</tr>
+<tr>
+<td>Dịch vụ có phản hồi đúng hạn không?</td>
+<td>SLI, P95, timeout</td>
+</tr>
+<tr>
+<td>Thuật toán nhận được bao nhiêu yêu cầu?</td>
+<td>Acceptance Ratio</td>
+</tr>
+<tr>
+<td>Quyết định cấp phát có lãng phí không?</td>
+<td>Thiếu, dư, chi phí, độ trễ</td>
+</tr>
+<tr>
+<td>Hệ thống mới có nên mở rộng không?</td>
+<td>Release Gate kết hợp chất lượng, hiệu năng, quyền</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Đừng nhầm:</strong> Acceptance Ratio 80% không có nghĩa Accuracy 80%; Burn Rate 2 không có nghĩa 2% lỗi; F1 0,9 không có nghĩa P95 tốt.</p>
+<h2 id="ml-l-muoi-tinh-huong-de-nho-lau">L. Mười tình huống để nhớ lâu</h2>
+<table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>FP (báo nhầm)</th>
+<th>FN (bỏ sót)</th>
+<th>Gợi ý metric</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ngân hàng phát hiện gian lận</td>
+<td>Khóa nhầm giao dịch hợp lệ</td>
+<td>Bỏ sót giao dịch gian lận</td>
+<td>Precision, Recall, chi phí</td>
+</tr>
+<tr>
+<td>Nhà máy phát hiện máy lỗi</td>
+<td>Bảo trì máy vẫn tốt</td>
+<td>Máy lỗi không được kiểm tra</td>
+<td>Recall, FNR, downtime</td>
+</tr>
+<tr>
+<td>Bệnh viện sàng lọc giả định</td>
+<td>Mời kiểm tra thêm người không mắc</td>
+<td>Không nhận diện người cần kiểm tra</td>
+<td>Recall, Precision, Specificity</td>
+</tr>
+<tr>
+<td>Email lọc spam</td>
+<td>Email quan trọng vào Spam</td>
+<td>Spam lọt hộp thư</td>
+<td>Precision, FPR</td>
+</tr>
+<tr>
+<td>Nông trại dự báo thiếu nước</td>
+<td>Tưới thừa</td>
+<td>Cây thiếu nước</td>
+<td>MAE và chi phí quyết định</td>
+</tr>
+<tr>
+<td>Trường học cảnh báo nộp bài muộn</td>
+<td>Nhắc nhầm bạn đã làm xong</td>
+<td>Không nhắc bạn sắp trễ</td>
+<td>Precision, Recall</td>
+</tr>
+<tr>
+<td>Dịch vụ IoT báo sensor lỗi</td>
+<td>Kỹ thuật viên kiểm tra nhầm</td>
+<td>Sensor lỗi tiếp tục hoạt động</td>
+<td>FP, FN, F1</td>
+</tr>
+<tr>
+<td>Ứng dụng an ninh phát hiện đăng nhập lạ</td>
+<td>Khóa nhầm tài khoản</td>
+<td>Cho phép đăng nhập rủi ro</td>
+<td>FPR, Recall, rủi ro</td>
+</tr>
+<tr>
+<td>Ứng dụng dự báo kẹt xe</td>
+<td>Khuyên đi đường vòng không cần thiết</td>
+<td>Báo thông thoáng khi đang tắc</td>
+<td>MAE, FN theo ngưỡng</td>
+</tr>
+<tr>
+<td>Ứng dụng hẹn hò <em>đùa vui</em></td>
+<td>Báo “có tín hiệu” khi người ta chỉ lịch sự</td>
+<td>Không nhận ra lời mời hẹn thật</td>
+<td>TP/FP/FN; không suy ra tình cảm thật</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ml-ba-tinh-huong-tinh-nham">Ba tình huống tính nhẩm</h3>
+<p><strong>Quán cà phê:</strong> Máy dự báo đơn bị pha sai. Trong 20 đơn bị pha sai, máy phát hiện 18; đồng thời báo nhầm 12 đơn đúng. Recall <span class="math-inline" role="math" aria-label="18/20=90\%"><img loading="lazy" decoding="async" src="assets/math/1ea3e7fa5bbc3e.svg" alt="18/20=90\%"></span>, Precision <span class="math-inline" role="math" aria-label="18/(18+12)=60\%"><img loading="lazy" decoding="async" src="assets/math/96873e8ab7888c.svg" alt="18/(18+12)=60\%"></span>. Đừng khen máy 90% mà quên 12 người bị làm phiền.</p>
+<p><strong>Ứng dụng hẹn hò (mang tính hài hước):</strong> Bạn dự báo 10 người sẽ trả lời tin nhắn, nhưng chỉ 6 người trả lời; ngoài ra 2 người bạn không dự báo lại trả lời. Khi <strong>“có trả lời” là lớp dương</strong>, TP=6, FP=4, FN=2. Precision <span class="math-inline" role="math" aria-label="6/10=60\%"><img loading="lazy" decoding="async" src="assets/math/9ac71ceb4f139a.svg" alt="6/10=60\%"></span>, Recall <span class="math-inline" role="math" aria-label="6/8=75\%"><img loading="lazy" decoding="async" src="assets/math/7f40e9e65b5368.svg" alt="6/8=75\%"></span>. Những phép tính này không chứng minh được ai “thích” ai: dữ liệu và nhãn đã định nghĩa rất hẹp.</p>
+<p><strong>Văn phòng:</strong> Một công cụ gắn cờ “cuộc họp đáng ra chỉ cần email”. 25 cuộc họp thực sự không cần thiết; công cụ phát hiện 20 và báo nhầm 5 cuộc họp hữu ích. Precision <span class="math-inline" role="math" aria-label="20/25=80\%"><img loading="lazy" decoding="async" src="assets/math/181d9fec658e16.svg" alt="20/25=80\%"></span>, Recall <span class="math-inline" role="math" aria-label="20/25=80\%"><img loading="lazy" decoding="async" src="assets/math/181d9fec658e16.svg" alt="20/25=80\%"></span>. Hai tỷ lệ vô tình bằng nhau nhưng <strong>mẫu số có ý nghĩa khác nhau</strong>.</p>
+<h2 id="ml-mo-nhanh-nam-tinh-huong-co-loi-giai">Mở nhanh: năm tình huống có lời giải</h2>
+<table>
+<thead>
+<tr>
+<th>Tình huống minh họa</th>
+<th>Dữ liệu</th>
+<th>Kết quả</th>
+<th>Điều cần nhớ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quầy thanh toán ngân hàng</td>
+<td>12 giao dịch gian lận thật; phát hiện 9, báo nhầm 3</td>
+<td>Recall <span class="math-inline" role="math" aria-label="9/12=75\%"><img loading="lazy" decoding="async" src="assets/math/4903d40d7ef8a7.svg" alt="9/12=75\%"></span>; Precision <span class="math-inline" role="math" aria-label="9/(9+3)=75\%"><img loading="lazy" decoding="async" src="assets/math/3af3eb215a6c85.svg" alt="9/(9+3)=75\%"></span></td>
+<td>Hai tỷ lệ bằng nhau ở ví dụ này, <strong>mẫu số có ý nghĩa khác nhau</strong></td>
+</tr>
+<tr>
+<td>Hệ thống kho lạnh</td>
+<td>40 lỗi thật; bỏ sót 4, báo nhầm 12</td>
+<td>Recall <span class="math-inline" role="math" aria-label="36/40=90\%"><img loading="lazy" decoding="async" src="assets/math/dd13eefef7e162.svg" alt="36/40=90\%"></span>; Precision <span class="math-inline" role="math" aria-label="36/48=75\%"><img loading="lazy" decoding="async" src="assets/math/f3f2f8a5d8e68e.svg" alt="36/48=75\%"></span></td>
+<td>Độ nhạy cao chưa chắc ít báo nhầm</td>
+</tr>
+<tr>
+<td>Nhà mạng dự báo băng thông</td>
+<td>Thực tế 20, 30 Mbit/s; dự báo 25, 33</td>
+<td>MAE <span class="math-inline" role="math" aria-label="(5+3)/2=4"><img loading="lazy" decoding="async" src="assets/math/3e1e167fa60ea5.svg" alt="(5+3)/2=4"></span> Mbit/s</td>
+<td>Không phải Accuracy 4%; đây là <strong>4 Mbit/s</strong></td>
+</tr>
+<tr>
+<td>Lọc thư điện tử</td>
+<td>100 spam thật; tìm được 95, báo nhầm 190 thư thường</td>
+<td>Recall 95%; Precision <span class="math-inline" role="math" aria-label="95/285\approx33.3\%"><img loading="lazy" decoding="async" src="assets/math/3223ff532f97d7.svg" alt="95/285\approx33.3\%"></span></td>
+<td>Phần lớn cảnh báo có thể sai dù Recall cao</td>
+</tr>
+<tr>
+<td>Tin nhắn hẹn hò (đùa vui)</td>
+<td>Dự báo 10 người trả lời, có 6 người trả lời trong số đó và 2 người khác trả lời</td>
+<td>Precision 60%; Recall 75%</td>
+<td>“Trả lời” là nhãn quan sát được; không suy luận <strong>tình cảm</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Những con số trên là ví dụ số học để học và ôn lại, không phải số liệu đo từ tổ chức hoặc dịch vụ thật.</p>
+<h2 id="ml-m-nhung-bay-can-nho-truoc-khi-bao-cao-mot-ket-qua">M. Những bẫy cần nhớ trước khi báo cáo một kết quả</h2>
+<ol>
+<li><strong>Chưa quy ước lớp dương:</strong> TP/FP/FN/TN có thể bị đảo nghĩa.</li>
+<li><strong>Nhìn Accuracy khi lớp dương hiếm:</strong> mô hình “luôn bình thường” có thể được điểm cao.</li>
+<li><strong>Đổi ngưỡng trên Test:</strong> kết quả đánh giá bị lạc quan; cần dùng Validation.</li>
+<li><strong>Lẫn xác suất với nhãn:</strong> F1 dùng nhãn sau ngưỡng, Brier dùng xác suất và nhãn thật.</li>
+<li><strong>Không nói đơn vị:</strong> MAE 5 có thể là 5 ms, 5°C, 5 Mbit/s — ý nghĩa rất khác.</li>
+<li><strong>Bỏ qua FP và FN trong nghiệp vụ:</strong> F1 tương đương vẫn có thể dẫn tới chi phí rất khác.</li>
+<li><strong>Không xử lý mẫu số bằng 0:</strong> một vài metric trở nên không xác định; ghi rõ quy ước.</li>
+<li><strong>So các mô hình trên Test khác nhau:</strong> kết luận không công bằng.</li>
+<li><strong>Xem drift là bằng chứng mô hình hỏng:</strong> cần nhãn thật và điều tra nguyên nhân.</li>
+<li><strong>Xem kết quả giả lập như chứng minh triển khai:</strong> phải thử trên hệ thống thực trước khi đưa ra cam kết.</li>
+</ol>
+<h2 id="ml-ket-luan-nam-cau-hoi-de-tu-giai-thich-moi-ket-qua-ml">Kết luận: năm câu hỏi để tự giải thích mọi kết quả ML</h2>
+<p><strong>(1)</strong> Mô hình dự báo gì? <strong>(2)</strong> Lớp dương hoặc đơn vị dự báo là gì? <strong>(3)</strong> Dữ liệu Train/Validation/Test đã tách phù hợp chưa? <strong>(4)</strong> Chỉ số nào phản ánh đúng hậu quả sai sót? <strong>(5)</strong> Kết quả có giúp đưa ra quyết định vận hành tốt hơn không?</p>
+<p>Nếu trả lời được năm câu hỏi này, người học đã đi xa hơn việc chỉ thuộc công thức.</p>
+</article><div class="endnav" data-endnav="ml"></div></div></section><footer class="footer">Sổ tay Công nghệ và lập trình Internet · 7 chương · Tài liệu lý thuyết đọc nhanh, không thay thế notebook và giáo trình.<div>Đọc mọi lúc trên điện thoại · Công thức và biểu đồ được tạo sẵn, không cần máy chủ Python.</div></footer></main>
+<script src="app.js" defer></script></body></html>

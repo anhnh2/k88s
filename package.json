@@ -1,0 +1,1 @@
+{"private":true,"name":"so-tay-cong-nghe-lap-trinh-internet","version":"1.0.0","description":"Optional build-time TeX to SVG; runtime site has no npm dependencies","dependencies":{"mathjax-full":"^3.2.2"}}
