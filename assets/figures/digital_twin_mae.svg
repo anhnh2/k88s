@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="452.233861pt" height="225.379062pt" viewBox="0 0 452.233861 225.379062" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-13T06:53:56.578361</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 225.379062 
+L 452.233861 225.379062 
+L 452.233861 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 117.835469 184.94875 
+L 442.155469 184.94875 
+L 442.155469 7.2 
+L 117.835469 7.2 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 117.835469 15.279489 
+L 383.248367 15.279489 
+L 383.248367 72.617795 
+L 117.835469 72.617795 
+z
+" clip-path="url(#p241ca43a0b)" style="fill: #637a90"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 117.835469 119.530955 
+L 211.954457 119.530955 
+L 211.954457 176.869261 
+L 117.835469 176.869261 
+z
+" clip-path="url(#p241ca43a0b)" style="fill: #2767aa"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m93c0e04a4f" d="M 0 0 
+L 0 3.5 
+" style="stroke: #26313e; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m93c0e04a4f" x="117.835469" y="184.94875" style="fill: #26313e; stroke: #26313e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #26313e" x="117.835469" y="200.307031" transform="rotate(-0 117.835469 200.307031)">0.00</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m93c0e04a4f" x="184.023224" y="184.94875" style="fill: #26313e; stroke: #26313e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #26313e" x="184.023224" y="200.307031" transform="rotate(-0 184.023224 200.307031)">0.05</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m93c0e04a4f" x="250.210979" y="184.94875" style="fill: #26313e; stroke: #26313e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #26313e" x="250.210979" y="200.307031" transform="rotate(-0 250.210979 200.307031)">0.10</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m93c0e04a4f" x="316.398734" y="184.94875" style="fill: #26313e; stroke: #26313e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #26313e" x="316.398734" y="200.307031" transform="rotate(-0 316.398734 200.307031)">0.15</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m93c0e04a4f" x="382.586489" y="184.94875" style="fill: #26313e; stroke: #26313e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #26313e" x="382.586489" y="200.307031" transform="rotate(-0 382.586489 200.307031)">0.20</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #26313e" x="279.995469" y="215.891406" transform="rotate(-0 279.995469 215.891406)">MAE (°C) — càng nhỏ càng tốt</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_6">
+      <defs>
+       <path id="mcaaf4d7765" d="M 0 0 
+L -3.5 0 
+" style="stroke: #26313e; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mcaaf4d7765" x="117.835469" y="43.948642" style="fill: #26313e; stroke: #26313e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #26313e" x="110.835469" y="48.347782" transform="rotate(-0 110.835469 48.347782)">Dự báo vật lý</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#mcaaf4d7765" x="117.835469" y="148.200108" style="fill: #26313e; stroke: #26313e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #26313e" x="110.835469" y="152.848468" transform="rotate(-0 110.835469 152.848468)">Dự báo kết hợp ML</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_5">
+    <path d="M 117.835469 184.94875 
+L 117.835469 7.2 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 117.835469 184.94875 
+L 442.155469 184.94875 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26313e" x="389.867142" y="46.983954" transform="rotate(-0 389.867142 46.983954)">0.2005 °C</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26313e" x="218.573232" y="151.235421" transform="rotate(-0 218.573232 151.235421)">0.0711 °C</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p241ca43a0b">
+   <rect x="117.835469" y="7.2" width="324.32" height="177.74875"/>
+  </clipPath>
+ </defs>
+</svg>

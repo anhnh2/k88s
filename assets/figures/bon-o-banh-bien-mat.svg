@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1305" role="img" aria-labelledby="comic-title comic-desc">
+<title id="comic-title">Camera trong ký túc xá và bốn ô confusion matrix</title>
+<desc id="comic-desc">Bốn kịch bản về bánh biến mất, camera báo có hay không: TP báo đúng, FP báo nhầm, FN bỏ sót, TN nhận đúng bình thường. Minh họa hư cấu.</desc>
+<rect width="920" height="1305" fill="#ffffff"/>
+<text x="45" y="61" font-family="Arial,sans-serif" font-size="35" font-weight="700" fill="#1e2e38">AI GÁC TỦ LẠNH: BÁNH ĐÂU RỒI?</text>
+<text x="45" y="99" font-family="Arial,sans-serif" font-size="23" fill="#506477">Lớp dương (1) = bánh biến mất thật</text>
+<rect x="28" y="132" width="864" height="271" rx="22" fill="#eaf4ed" stroke="#d8dee4" stroke-width="2"/>
+<rect x="47" y="154" width="88" height="57" rx="13" fill="#216744"/>
+<text x="91" y="193" font-size="31" font-weight="700" fill="white" font-family="Arial,sans-serif" text-anchor="middle">TP</text>
+<text x="152" y="190" font-size="31" font-family="Arial,sans-serif" font-weight="700" fill="#216744">BÁO ĐÚNG</text>
+<text x="152" y="231" font-size="24" font-family="Arial,sans-serif" fill="#2f3e49">Cảm biến có ích</text>
+<rect x="68" y="256" width="203" height="119" rx="12" fill="#ffffff" stroke="#8c9dab" stroke-width="3"/>
+<line x1="68" y1="305" x2="271" y2="305" stroke="#9aa9b3" stroke-width="2"/>
+<line x1="243" y1="266" x2="243" y2="294" stroke="#9aa9b3" stroke-width="6" stroke-linecap="round"/>
+<path d="M113 344h96" stroke="#c6cdd3" stroke-width="4" stroke-dasharray="10 8"/>
+<text x="311" y="297" font-size="25" font-family="Arial,sans-serif" fill="#26343e">Bánh đã mất</text>
+<text x="311" y="343" font-size="25" font-family="Arial,sans-serif" font-weight="700" fill="#216744">Camera báo: CÓ</text>
+<rect x="702" y="289" width="125" height="77" rx="16" fill="white" stroke="#8298a8" stroke-width="3"/>
+<circle cx="765" cy="327" r="28" fill="none" stroke="#216744" stroke-width="6"/>
+<circle cx="765" cy="327" r="10" fill="#216744"/>
+<rect x="723" y="275" width="56" height="21" rx="7" fill="#8298a8"/>
+<rect x="28" y="418" width="864" height="271" rx="22" fill="#fff1e8" stroke="#d8dee4" stroke-width="2"/>
+<rect x="47" y="440" width="88" height="57" rx="13" fill="#a9582f"/>
+<text x="91" y="479" font-size="31" font-weight="700" fill="white" font-family="Arial,sans-serif" text-anchor="middle">FP</text>
+<text x="152" y="476" font-size="31" font-family="Arial,sans-serif" font-weight="700" fill="#a9582f">BÁO NHẦM</text>
+<text x="152" y="517" font-size="24" font-family="Arial,sans-serif" fill="#2f3e49">Bánh núp sau hộp sữa</text>
+<rect x="68" y="542" width="203" height="119" rx="12" fill="#ffffff" stroke="#8c9dab" stroke-width="3"/>
+<line x1="68" y1="591" x2="271" y2="591" stroke="#9aa9b3" stroke-width="2"/>
+<line x1="243" y1="552" x2="243" y2="580" stroke="#9aa9b3" stroke-width="6" stroke-linecap="round"/>
+<path d="M 115 640 L 202 640 L 189 612 L 128 612 Z" fill="#f3bd83" stroke="#995c37" stroke-width="2"/>
+<rect x="128" y="607" width="61" height="8" rx="3" fill="#e98699"/>
+<circle cx="159" cy="602" r="5" fill="#ad4b58"/>
+<text x="311" y="583" font-size="25" font-family="Arial,sans-serif" fill="#26343e">Bánh vẫn còn</text>
+<text x="311" y="629" font-size="25" font-family="Arial,sans-serif" font-weight="700" fill="#a9582f">Camera báo: CÓ</text>
+<rect x="702" y="575" width="125" height="77" rx="16" fill="white" stroke="#8298a8" stroke-width="3"/>
+<circle cx="765" cy="613" r="28" fill="none" stroke="#a9582f" stroke-width="6"/>
+<circle cx="765" cy="613" r="10" fill="#a9582f"/>
+<rect x="723" y="561" width="56" height="21" rx="7" fill="#8298a8"/>
+<rect x="28" y="704" width="864" height="271" rx="22" fill="#fdf1ee" stroke="#d8dee4" stroke-width="2"/>
+<rect x="47" y="726" width="88" height="57" rx="13" fill="#a6433a"/>
+<text x="91" y="765" font-size="31" font-weight="700" fill="white" font-family="Arial,sans-serif" text-anchor="middle">FN</text>
+<text x="152" y="762" font-size="31" font-family="Arial,sans-serif" font-weight="700" fill="#a6433a">BỎ SÓT</text>
+<text x="152" y="803" font-size="24" font-family="Arial,sans-serif" fill="#2f3e49">Chủ bánh buồn</text>
+<rect x="68" y="828" width="203" height="119" rx="12" fill="#ffffff" stroke="#8c9dab" stroke-width="3"/>
+<line x1="68" y1="877" x2="271" y2="877" stroke="#9aa9b3" stroke-width="2"/>
+<line x1="243" y1="838" x2="243" y2="866" stroke="#9aa9b3" stroke-width="6" stroke-linecap="round"/>
+<path d="M113 916h96" stroke="#c6cdd3" stroke-width="4" stroke-dasharray="10 8"/>
+<text x="311" y="869" font-size="25" font-family="Arial,sans-serif" fill="#26343e">Bánh đã mất</text>
+<text x="311" y="915" font-size="25" font-family="Arial,sans-serif" font-weight="700" fill="#a6433a">Camera báo: KHÔNG</text>
+<rect x="702" y="861" width="125" height="77" rx="16" fill="white" stroke="#8298a8" stroke-width="3"/>
+<circle cx="765" cy="899" r="28" fill="none" stroke="#a6433a" stroke-width="6"/>
+<circle cx="765" cy="899" r="10" fill="#a6433a"/>
+<rect x="723" y="847" width="56" height="21" rx="7" fill="#8298a8"/>
+<rect x="28" y="990" width="864" height="271" rx="22" fill="#edf3fa" stroke="#d8dee4" stroke-width="2"/>
+<rect x="47" y="1012" width="88" height="57" rx="13" fill="#385c80"/>
+<text x="91" y="1051" font-size="31" font-weight="700" fill="white" font-family="Arial,sans-serif" text-anchor="middle">TN</text>
+<text x="152" y="1048" font-size="31" font-family="Arial,sans-serif" font-weight="700" fill="#385c80">NHẬN ĐÚNG ÂM</text>
+<text x="152" y="1089" font-size="24" font-family="Arial,sans-serif" fill="#2f3e49">Một ngày bình yên</text>
+<rect x="68" y="1114" width="203" height="119" rx="12" fill="#ffffff" stroke="#8c9dab" stroke-width="3"/>
+<line x1="68" y1="1163" x2="271" y2="1163" stroke="#9aa9b3" stroke-width="2"/>
+<line x1="243" y1="1124" x2="243" y2="1152" stroke="#9aa9b3" stroke-width="6" stroke-linecap="round"/>
+<path d="M 115 1212 L 202 1212 L 189 1184 L 128 1184 Z" fill="#f3bd83" stroke="#995c37" stroke-width="2"/>
+<rect x="128" y="1179" width="61" height="8" rx="3" fill="#e98699"/>
+<circle cx="159" cy="1174" r="5" fill="#ad4b58"/>
+<text x="311" y="1155" font-size="25" font-family="Arial,sans-serif" fill="#26343e">Bánh vẫn còn</text>
+<text x="311" y="1201" font-size="25" font-family="Arial,sans-serif" font-weight="700" fill="#385c80">Camera báo: KHÔNG</text>
+<rect x="702" y="1147" width="125" height="77" rx="16" fill="white" stroke="#8298a8" stroke-width="3"/>
+<circle cx="765" cy="1185" r="28" fill="none" stroke="#385c80" stroke-width="6"/>
+<circle cx="765" cy="1185" r="10" fill="#385c80"/>
+<rect x="723" y="1133" width="56" height="21" rx="7" fill="#8298a8"/>
+<text x="460" y="1289" text-anchor="middle" fill="#61717e" font-size="20" font-family="Arial,sans-serif">Truyện hư cấu để nhớ tên bốn ô; không dùng để quy trách nhiệm cho ai.</text>
+</svg>

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "home",
+    "label": "Trang chủ",
+    "title": "Sổ tay Công nghệ và lập trình Internet",
+    "headings": 6
+  },
+  {
+    "id": "c1",
+    "label": "Chương 1 · Kiến trúc Internet",
+    "title": "Chương 1. Kiến trúc và công nghệ ứng dụng Internet",
+    "headings": 8
+  },
+  {
+    "id": "c2",
+    "label": "Chương 2 · Giao tiếp mạng",
+    "title": "Chương 2. Lập trình giao tiếp mạng với Python",
+    "headings": 8
+  },
+  {
+    "id": "c3",
+    "label": "Chương 3 · API & phân tán",
+    "title": "Chương 3. Phát triển ứng dụng Internet và hệ thống phân tán",
+    "headings": 9
+  },
+  {
+    "id": "c4",
+    "label": "Chương 4 · ML cơ bản",
+    "title": "Chương 4. Trí tuệ nhân tạo và Machine Learning trong ứng dụng Internet",
+    "headings": 14
+  },
+  {
+    "id": "c5",
+    "label": "Chương 5 · Cloud, IoT & Twin",
+    "title": "Chương 5. Cloud, Edge, IoT và Digital Twin",
+    "headings": 10
+  },
+  {
+    "id": "c6",
+    "label": "Chương 6 · NFV & điều phối",
+    "title": "Chương 6. NFV, SFC và điều phối thông minh",
+    "headings": 10
+  },
+  {
+    "id": "c7",
+    "label": "Chương 7 · Vận hành an toàn",
+    "title": "Chương 7. Hiệu năng, an toàn và vận hành Internet thông minh",
+    "headings": 11
+  },
+  {
+    "id": "ml",
+    "label": "Sổ tay ML · Tra cứu chỉ số",
+    "title": "Sổ tay Machine Learning: hiểu bản chất, nhớ công thức, đọc đúng kết quả",
+    "headings": 49
+  }
+]
